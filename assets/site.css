@@ -813,8 +813,8 @@ body:before{animation:none!important;will-change:auto!important;background-posit
   background-position:0% 50%;
   background-clip:text;
   -webkit-background-clip:text;
-  animation:savan-highlight-flow 7.5s ease-in-out infinite,
-            savan-highlight-drift 5.8s ease-in-out infinite;
+  animation:savan-highlight-flow 7.5s ease-in-out infinite!important,
+            savan-highlight-drift 5.8s ease-in-out infinite!important;
   will-change:background-position,transform;
 }
 @keyframes savan-highlight-flow{
