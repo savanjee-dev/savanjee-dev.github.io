@@ -143,3 +143,29 @@ html[data-theme="dark"]{--outline-strong:rgba(244,244,241,.48);--outline-soft:rg
  .interest-item b{grid-column:3;grid-row:1 / span 2}
 }
 @media(prefers-reduced-motion:reduce){.orbit-note{transform:none}}
+
+
+/* SAVAN. 2.1 — tactile press feedback and aligned wordmark */
+html,body,*{-webkit-tap-highlight-color:transparent}
+.wordmark{align-items:baseline}
+.wordmark .brand-3d{align-self:center}
+.wordmark span{font-size:.92em;line-height:1;vertical-align:baseline;position:relative;top:0;margin-left:1px}
+:where(a,button,[role="button"]){touch-action:manipulation}
+:where(a,button,[role="button"]):focus{outline:none}
+:where(a,button,[role="button"]):focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:18px}
+.button-primary,.button-outline,.theme-toggle,.menu-toggle,.main-nav .nav-contact,.contact-orb,.project-card,.archive-entry,.text-link,.interest-item,.page-cta a{
+  transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s ease,border-color .16s ease,background-color .16s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.button-primary:active,.button-outline:active,.theme-toggle:active,.menu-toggle:active,.main-nav .nav-contact:active,.contact-orb:active,.project-card:active,.archive-entry:active,.text-link:active,.interest-item:active,.page-cta a:active{
+  transform:translateY(3px) scale(.985);
+  box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 18%,transparent),0 3px 8px rgba(0,0,0,.10);
+  transition-duration:.08s;
+}
+.theme-toggle:active,.menu-toggle:active{border-color:var(--blue)}
+.button-primary:active,.button-outline:active{box-shadow:0 1px 0 color-mix(in srgb,var(--blue) 30%,transparent),inset 0 2px 5px rgba(0,0,0,.12)}
+.contact-orb:active{box-shadow:0 2px 8px color-mix(in srgb,var(--blue) 25%,transparent)}
+.project-card:active,.archive-entry:active{border-color:var(--blue)}
+@media(prefers-reduced-motion:reduce){
+ .button-primary,.button-outline,.theme-toggle,.menu-toggle,.main-nav .nav-contact,.contact-orb,.project-card,.archive-entry,.text-link,.interest-item,.page-cta a{transition:none}
+}
