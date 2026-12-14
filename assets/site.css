@@ -791,3 +791,148 @@ body:before{animation:none!important;will-change:auto!important;background-posit
     animation:none!important;filter:none!important;opacity:1!important;transform:none!important;
   }
 }
+
+
+/* SAVAN. 2.8 — continuous highlighted-text motion, visible status pulses and precise controls */
+
+/* Keep the moving colour treatment used by the Hero's “in motion.” phrase.
+   Reuse it only on selected, semantically highlighted heading text. */
+.accent-word,
+.page-hero h1 em,
+.manifesto-line span,
+.contact-band h2 span{
+  display:inline-block;
+  color:transparent!important;
+  background-image:linear-gradient(105deg,
+    var(--accent) 0%,
+    var(--accent-bright) 34%,
+    var(--accent-soft) 52%,
+    var(--accent-bright) 70%,
+    var(--accent) 100%);
+  background-size:220% 100%;
+  background-position:0% 50%;
+  background-clip:text;
+  -webkit-background-clip:text;
+  animation:savan-highlight-flow 7.5s ease-in-out infinite!important,
+            savan-highlight-drift 5.8s ease-in-out infinite!important;
+  will-change:background-position,transform;
+}
+@keyframes savan-highlight-flow{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+@keyframes savan-highlight-drift{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-2px,0)}
+}
+
+/* One consistent pulse for real status dots; logo punctuation is intentionally excluded. */
+.status-dot,
+.hero-footnote i,
+.orbit-note:before,
+.project-status:before,
+.hub-status:before{
+  animation:savan-dot-pulse 2.35s ease-in-out infinite!important;
+}
+.status-dot{
+  position:relative;
+  background:var(--accent-bright)!important;
+  box-shadow:0 0 0 0 color-mix(in srgb,var(--accent-bright) 28%,transparent)!important;
+}
+.hero-footnote i{
+  position:relative;
+  background:var(--accent-bright)!important;
+  box-shadow:0 0 0 0 color-mix(in srgb,var(--accent-bright) 28%,transparent)!important;
+}
+.orbit-note:before{
+  background:var(--accent-bright)!important;
+  box-shadow:0 0 0 0 color-mix(in srgb,var(--accent-bright) 28%,transparent)!important;
+}
+.project-status:before,
+.hub-status:before{
+  content:"";
+  display:inline-block;
+  width:6px;
+  height:6px;
+  margin:0 7px 1px 0;
+  border-radius:50%;
+  vertical-align:middle;
+  background:var(--accent-bright);
+  box-shadow:0 0 0 0 color-mix(in srgb,var(--accent-bright) 28%,transparent);
+}
+@keyframes savan-dot-pulse{
+  0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent-bright) 28%,transparent)}
+  55%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent-bright) 0%,transparent)}
+}
+
+/* Arrow rings stay legible before hover or touch, in both colour themes. */
+.text-link span,
+.art-open,
+.interest-item>b,
+.contact-orb b{
+  border-color:var(--accent)!important;
+}
+.text-link span{
+  color:var(--accent)!important;
+  background:color-mix(in srgb,var(--accent) 7%,var(--surface));
+}
+.art-open{
+  color:#fff;
+  border-color:rgba(255,255,255,.82)!important;
+  background:rgba(16,21,18,.22);
+}
+.interest-item>b{
+  color:var(--accent)!important;
+  background:color-mix(in srgb,var(--accent) 7%,var(--surface));
+}
+.contact-orb b{
+  color:#fff!important;
+  border-color:rgba(255,255,255,.82)!important;
+  background:rgba(255,255,255,.12)!important;
+}
+
+/* Stable hamburger geometry and theme-aware colour from the first paint. */
+.menu-toggle{
+  color:var(--ink)!important;
+  -webkit-tap-highlight-color:transparent;
+  outline:none;
+}
+.menu-toggle span{
+  display:block;
+  flex:0 0 2px;
+  width:18px!important;
+  height:2px!important;
+  min-height:2px;
+  border-radius:999px;
+  background:currentColor!important;
+  opacity:1;
+  transform:none;
+  transition:transform .2s ease,opacity .2s ease;
+}
+.menu-toggle:focus:not(:focus-visible),
+.menu-toggle:active{
+  outline:none!important;
+  outline-offset:0!important;
+  box-shadow:var(--float-shadow)!important;
+}
+.menu-toggle:focus-visible{
+  outline:3px solid var(--accent)!important;
+  outline-offset:4px;
+}
+
+@media(prefers-reduced-motion:reduce){
+  .accent-word,
+  .page-hero h1 em,
+  .manifesto-line span,
+  .contact-band h2 span,
+  .status-dot,
+  .hero-footnote i,
+  .orbit-note:before,
+  .project-status:before,
+  .hub-status:before{
+    animation:none!important;
+    transform:none!important;
+    background-position:50% 50%;
+    will-change:auto;
+  }
+}
