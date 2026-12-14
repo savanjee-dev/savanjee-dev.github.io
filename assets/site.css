@@ -267,3 +267,92 @@ a,button,[role="button"],.main-nav{
   box-shadow:none!important;
 }
 
+
+
+/* SAVAN. 2.3 — Phase 2: floating, luminous interactive components */
+:root{
+  --control-shadow:0 5px 0 color-mix(in srgb,var(--accent-deep) 28%,transparent),0 10px 22px color-mix(in srgb,var(--accent-bright) 15%,transparent);
+  --control-shadow-hover:0 7px 0 color-mix(in srgb,var(--accent-deep) 25%,transparent),0 14px 28px color-mix(in srgb,var(--accent-bright) 22%,transparent),0 0 20px var(--accent-halo);
+}
+html[data-theme="dark"]{
+  --control-shadow:0 5px 0 rgba(0,0,0,.28),0 10px 24px color-mix(in srgb,var(--accent-bright) 18%,transparent);
+  --control-shadow-hover:0 7px 0 rgba(0,0,0,.25),0 15px 30px color-mix(in srgb,var(--accent-bright) 24%,transparent),0 0 22px var(--accent-halo);
+}
+@media(prefers-color-scheme:dark){
+  html[data-theme="system"]{
+    --control-shadow:0 5px 0 rgba(0,0,0,.28),0 10px 24px color-mix(in srgb,var(--accent-bright) 18%,transparent);
+    --control-shadow-hover:0 7px 0 rgba(0,0,0,.25),0 15px 30px color-mix(in srgb,var(--accent-bright) 24%,transparent),0 0 22px var(--accent-halo);
+  }
+}
+.button-primary,.button-outline,.main-nav .nav-contact,.contact-orb,.theme-toggle,.menu-toggle{
+  position:relative;
+  isolation:isolate;
+  box-shadow:var(--control-shadow)!important;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,border-color .22s ease,background-color .22s ease,filter .22s ease;
+}
+.button-primary,.main-nav .nav-contact,.contact-orb{
+  box-shadow:var(--control-shadow)!important;
+}
+.button-primary:hover,.button-outline:hover,.main-nav .nav-contact:hover,.contact-orb:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--control-shadow-hover)!important;
+  filter:saturate(1.06);
+}
+.theme-toggle:hover,.menu-toggle:hover{
+  transform:translateY(-2px);
+  border-color:color-mix(in srgb,var(--accent) 55%,var(--line));
+  box-shadow:0 6px 14px color-mix(in srgb,var(--accent-bright) 13%,transparent),0 0 0 3px var(--accent-halo)!important;
+  background:var(--surface);
+}
+.button-primary:active,.button-outline:active,.main-nav .nav-contact:active,.contact-orb:active,.theme-toggle:active,.menu-toggle:active{
+  transform:translateY(1px) scale(.985)!important;
+  box-shadow:0 2px 5px color-mix(in srgb,var(--accent-bright) 17%,transparent)!important;
+  transition-duration:.08s;
+}
+.button-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.button-primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.button-outline{box-shadow:0 5px 0 rgba(0,0,0,.18),0 10px 22px rgba(0,0,0,.12)!important}
+.button-outline:hover{box-shadow:0 7px 0 rgba(0,0,0,.16),0 14px 28px color-mix(in srgb,var(--accent-bright) 18%,transparent)!important}
+.button-primary span,.button-outline span,.text-link span,.main-nav .nav-contact span,.contact-orb b,.art-open,.interest-item>b,.scroll-cue .direction-icon{
+  display:inline-grid;
+  place-items:center;
+}
+.button-primary .savan-icon,.button-outline .savan-icon{
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.19);
+}
+.button-primary:hover .savan-icon,.button-outline:hover .savan-icon{
+  background:rgba(255,255,255,.28);
+}
+.savan-icon{width:1.25em;height:1.25em;flex:0 0 auto;vertical-align:middle;overflow:visible}
+.savan-icon path,.savan-icon polyline,.savan-icon line,.savan-icon circle{
+  vector-effect:non-scaling-stroke;
+}
+.text-link .savan-icon,.main-nav .nav-contact .savan-icon,.interest-item .savan-icon,.footer-links .savan-icon{
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),color .22s,filter .22s;
+  color:var(--accent);
+}
+.text-link:hover .savan-icon,.interest-item:hover .savan-icon,.footer-links a:hover .savan-icon{
+  transform:translate(3px,-3px);
+  filter:drop-shadow(0 0 5px var(--accent-glow));
+}
+.main-nav .nav-contact .savan-icon{color:currentColor}
+.main-nav .nav-contact:hover .savan-icon{transform:translate(2px,-2px)}
+.theme-toggle [data-theme-icon]{display:grid;place-items:center;color:var(--accent);font-size:0}
+.theme-toggle [data-theme-icon] .savan-icon{width:18px;height:18px}
+.menu-toggle{border-color:var(--line)}
+.menu-toggle:hover span{background:var(--accent)}
+.art-open{font-size:0;color:#fff;transition:background .22s,transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
+.art-open .savan-icon{width:19px;height:19px}
+.project-card:hover .art-open{background:color-mix(in srgb,var(--accent) 72%,transparent);border-color:color-mix(in srgb,var(--accent) 75%,white);box-shadow:0 0 18px var(--accent-glow)!important;transform:translate(1px,-1px) rotate(45deg)}
+.contact-orb{background:var(--accent);color:#fff}
+.contact-orb:hover{transform:translateY(-3px) scale(1.025) rotate(-3deg);box-shadow:var(--control-shadow-hover)!important}
+:where(a,button,[role="button"]):focus-visible{outline:3px solid var(--accent-bright);outline-offset:5px;box-shadow:0 0 0 6px var(--accent-halo),var(--control-shadow)!important}
+@media(max-width:680px){
+  .button-primary,.button-outline,.main-nav .nav-contact,.contact-orb,.theme-toggle,.menu-toggle{box-shadow:0 4px 0 color-mix(in srgb,var(--accent-deep) 22%,transparent),0 8px 18px color-mix(in srgb,var(--accent-bright) 12%,transparent)!important}
+  .button-primary:hover,.button-outline:hover,.main-nav .nav-contact:hover,.contact-orb:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .button-primary,.button-outline,.main-nav .nav-contact,.contact-orb,.theme-toggle,.menu-toggle,.savan-icon{transition:none!important}
+  .button-primary:hover,.button-outline:hover,.main-nav .nav-contact:hover,.contact-orb:hover,.theme-toggle:hover,.menu-toggle:hover{transform:none}
+}
