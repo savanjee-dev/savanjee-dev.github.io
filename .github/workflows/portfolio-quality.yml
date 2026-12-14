@@ -1,0 +1,37 @@
+name: SAVAN Portfolio Quality Checks
+
+on:
+  push:
+    branches:
+      - "portfolio/**"
+  pull_request:
+    branches:
+      - main
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: savan-portfolio-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Static portfolio validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/site.js
+          node --check assets/loader/drishyam-loader.js
+          node --check assets/loader/SVGLoader.js
+          node --check assets/loader/three.min.js
+      - name: Validate pages, shared assets and sitemap
+        run: node scripts/validate-portfolio.mjs

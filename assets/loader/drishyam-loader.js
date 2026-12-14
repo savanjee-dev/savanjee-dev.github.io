@@ -60,8 +60,8 @@ function mount(canvas,options){
  function render(now){
   if(!running)return;
   const delta=last?Math.min(50,Math.max(0,now-last)):16.67;last=now;
-  angle=(angle+delta*Math.PI*2/duration)%(Math.PI*2);
-  spinner.rotation.z=-angle;
+  if(!reduced)angle=(angle+delta*Math.PI*2/duration)%(Math.PI*2);
+  spinner.rotation.z=reduced?0:-angle;
   const pulse=reduced?1:1+.025*((1-Math.cos(angle))/2);
   spinner.scale.set(pulse,pulse,pulse);
   resize();renderer.render(scene,camera);
@@ -83,7 +83,7 @@ window.Drishyam3DLoader={mount,pause(){if(activeInstance)activeInstance.pause();
 function mountPageBrand(){
  const canvas=document.querySelector("[data-drishyam-brand]");
  if(!canvas)return;
- const theme=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";
+ const theme=canvas.dataset.theme||(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
  if(window.THREE&&THREE.SVGLoader&&THREE.WebGLRenderer){
   const instance=mount(canvas,{theme:theme,duration:5200});
   if(instance)return;
