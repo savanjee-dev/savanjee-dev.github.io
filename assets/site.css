@@ -220,3 +220,50 @@ html[data-navigation-kind="project"]::view-transition-new(root){animation-name:s
  .main-nav.is-open{visibility:visible;opacity:1}
  .art-orbit,.art-disc,.orbit-note{animation:none!important;translate:none!important;rotate:none!important}
 }
+
+/* SAVAN. 2.2 — dominant wordmark and natural, low-depth interactions */
+.site-header .wordmark{
+  font-size:clamp(28px,2.4vw,32px);
+  font-weight:800;
+  letter-spacing:-.095em;
+  flex-shrink:0;
+}
+.site-header .wordmark span{
+  font-size:.94em;
+  margin-left:1px;
+}
+@media(max-width:680px){
+  .site-header .wordmark{font-size:27px}
+  .site-header .header-actions{gap:7px}
+}
+
+/* Remove artificial elevation from interactive surfaces site-wide.
+   Keep depth in the hero artwork and other non-interactive illustrations. */
+a,button,[role="button"],.main-nav{
+  box-shadow:none!important;
+}
+.theme-toggle:hover,.menu-toggle:hover{
+  transform:none;
+  background:var(--surface-2);
+}
+.button-primary:hover,.button-outline:hover{
+  transform:translateY(-1px);
+  box-shadow:none!important;
+}
+.main-nav .nav-contact:hover{
+  transform:translateY(-1px);
+  box-shadow:none!important;
+}
+.contact-orb:hover{
+  transform:scale(1.025) rotate(-3deg);
+  box-shadow:none!important;
+}
+.button-primary:active,.button-outline:active,
+.theme-toggle:active,.menu-toggle:active,
+.main-nav .nav-contact:active,.contact-orb:active,
+.project-card:active,.archive-entry:active,
+.text-link:active,.interest-item:active,.page-cta a:active{
+  transform:scale(.99)!important;
+  box-shadow:none!important;
+}
+
