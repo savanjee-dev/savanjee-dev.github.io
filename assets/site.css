@@ -1179,3 +1179,55 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
     transform:none!important;
   }
 }
+
+
+/* SAVAN. 3.2 — match the hamburger glyph to the theme icon and pulse every toggle layer. */
+.theme-toggle,
+.menu-toggle{
+  color:var(--accent)!important;
+  animation:savan-toggle-shell-pulse 3.8s ease-in-out infinite!important;
+  filter:none!important;
+}
+[data-theme-icon]{
+  color:var(--accent)!important;
+  text-shadow:0 0 3px color-mix(in srgb,var(--accent-bright) 24%,transparent);
+  animation:savan-toggle-icon-pulse 3.8s ease-in-out infinite!important;
+}
+.menu-toggle span{
+  background:var(--accent)!important;
+  box-shadow:0 0 3px color-mix(in srgb,var(--accent-bright) 24%,transparent);
+  animation:savan-toggle-line-pulse 3.8s ease-in-out infinite!important;
+}
+@keyframes savan-toggle-shell-pulse{
+  0%,100%{
+    box-shadow:0 0 0 1px color-mix(in srgb,var(--accent-bright) 12%,transparent),
+               0 0 5px color-mix(in srgb,var(--accent-bright) 10%,transparent),
+               inset 0 0 3px color-mix(in srgb,var(--accent-bright) 5%,transparent);
+  }
+  50%{
+    box-shadow:0 0 0 1.5px color-mix(in srgb,var(--accent-bright) 48%,transparent),
+               0 0 15px color-mix(in srgb,var(--accent-bright) 30%,transparent),
+               inset 0 0 10px color-mix(in srgb,var(--accent-bright) 12%,transparent);
+  }
+}
+@keyframes savan-toggle-icon-pulse{
+  0%,100%{text-shadow:0 0 2px color-mix(in srgb,var(--accent-bright) 18%,transparent)}
+  50%{text-shadow:0 0 5px color-mix(in srgb,var(--accent-bright) 72%,transparent),0 0 11px color-mix(in srgb,var(--accent-bright) 38%,transparent)}
+}
+@keyframes savan-toggle-line-pulse{
+  0%,100%{box-shadow:0 0 2px color-mix(in srgb,var(--accent-bright) 22%,transparent)}
+  50%{box-shadow:0 0 5px color-mix(in srgb,var(--accent-bright) 78%,transparent),0 0 10px color-mix(in srgb,var(--accent-bright) 42%,transparent)}
+}
+@media(prefers-reduced-motion:reduce){
+  .theme-toggle,.menu-toggle,[data-theme-icon],.menu-toggle span{
+    animation:none!important;
+  }
+  .theme-toggle,.menu-toggle{
+    box-shadow:0 0 0 1px color-mix(in srgb,var(--accent-bright) 28%,transparent),
+               inset 0 0 7px color-mix(in srgb,var(--accent-bright) 8%,transparent)!important;
+  }
+  [data-theme-icon],.menu-toggle span{
+    text-shadow:0 0 4px color-mix(in srgb,var(--accent-bright) 35%,transparent);
+    box-shadow:0 0 4px color-mix(in srgb,var(--accent-bright) 35%,transparent);
+  }
+}
