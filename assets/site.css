@@ -1004,3 +1004,35 @@ body:before{animation:none!important;will-change:auto!important;background-posit
     background-position:50% 50%!important;
   }
 }
+
+
+/* SAVAN. 3.0.1 — theme-aware header menu toggle.
+   All colours resolve from the active theme tokens, including System mode. */
+.header-actions .menu-toggle{
+  color:var(--ink)!important;
+  background:var(--surface)!important;
+  border-color:var(--line)!important;
+  box-shadow:var(--float-shadow),
+    0 0 0 1px color-mix(in srgb,var(--accent) 10%,transparent)!important;
+  transition:color .28s ease,background-color .28s ease,border-color .28s ease,box-shadow .28s ease,transform .24s ease!important;
+}
+.header-actions .menu-toggle span{
+  background:currentColor!important;
+  transition:background-color .28s ease,transform .2s ease,opacity .2s ease!important;
+}
+.header-actions .menu-toggle:hover{
+  color:var(--accent)!important;
+  background:color-mix(in srgb,var(--surface) 88%,var(--accent) 12%)!important;
+  border-color:color-mix(in srgb,var(--line) 55%,var(--accent) 45%)!important;
+  box-shadow:var(--float-shadow-hover),
+    0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent),
+    0 0 16px color-mix(in srgb,var(--accent) 12%,transparent)!important;
+}
+.header-actions .menu-toggle:focus-visible{
+  outline:2px solid var(--accent)!important;
+  outline-offset:4px;
+}
+@media(prefers-reduced-motion:reduce){
+  .header-actions .menu-toggle,
+  .header-actions .menu-toggle span{transition:none!important}
+}
