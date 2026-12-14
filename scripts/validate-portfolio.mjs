@@ -27,8 +27,8 @@ for (const file of requiredPages) {
   assert.ok(html.includes("<title>") && html.includes("</title>"), `${file}: missing document title`);
   assert.ok(html.includes('name="viewport"'), `${file}: missing responsive viewport`);
   assert.ok(html.includes("<main"), `${file}: missing main landmark`);
-  assert.ok(/href="\\/assets\\/site\\.css(?:\\?[^"]*)?"/.test(html), `${file}: missing shared stylesheet`);
-  assert.ok(/src="\\/assets\\/site\\.js(?:\\?[^"]*)?"/.test(html), `${file}: missing shared interaction script`);
+  assert.ok(/href="\/assets\/site\.css(?:\?[^"]*)?"/.test(html), `${file}: missing shared stylesheet`);
+  assert.ok(/src="\/assets\/site\.js(?:\?[^"]*)?"/.test(html), `${file}: missing shared interaction script`);
   assert.ok(html.includes("data-theme-toggle"), `${file}: missing theme control`);
   assert.ok(html.includes("data-menu-toggle"), `${file}: missing responsive navigation control`);
 }
