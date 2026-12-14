@@ -550,3 +550,97 @@ html[data-theme="dark"] .page-hero h1 em{
 @media(prefers-reduced-motion:reduce){
   .main-nav a:after,.project-card,.page-project,.button-primary,.button-outline,.contact-orb,.theme-toggle,.menu-toggle,.interest-item,.interest-item b,.art-open .savan-icon{transition:none!important}
 }
+
+
+/* SAVAN. 2.5 — motion system, palette consistency and hero interaction polish */
+.status-dot{
+  background:var(--accent-bright);
+  box-shadow:0 0 0 4px var(--accent-halo),0 0 14px var(--accent-glow);
+  transform-origin:center;
+  animation:savan-status-float 3.8s ease-in-out infinite;
+}
+.hero-footnote i{
+  background:var(--accent-bright);
+  box-shadow:0 0 10px var(--accent-glow);
+  animation:savan-status-pulse 2.8s ease-in-out infinite;
+}
+@keyframes savan-status-float{
+  0%,100%{transform:translate3d(0,0,0) scale(1);box-shadow:0 0 0 4px var(--accent-halo),0 0 10px var(--accent-glow)}
+  50%{transform:translate3d(0,-3px,0) scale(1.12);box-shadow:0 0 0 6px var(--accent-halo),0 0 17px var(--accent-glow)}
+}
+@keyframes savan-status-pulse{0%,100%{opacity:.75;transform:scale(.9)}50%{opacity:1;transform:scale(1.18)}}
+
+/* A restrained idle lift gives primary actions a gently floating presence. */
+.button-primary,.button-outline,.contact-orb,.main-nav .nav-contact,
+.theme-toggle,.menu-toggle,.page-cta a,.page-hero .button-primary,.page-hero .button-outline{
+  animation:savan-control-float 5.6s ease-in-out infinite;
+  will-change:transform;
+}
+.theme-toggle,.menu-toggle{animation-duration:6.4s}
+.button-outline{animation-delay:-1.4s}
+.contact-orb{animation-delay:-2.2s}
+.main-nav .nav-contact{animation-delay:-.8s}
+@keyframes savan-control-float{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-2px,0)}
+}
+@media(hover:hover) and (pointer:fine){
+  .button-primary:hover,.button-outline:hover,.contact-orb:hover,.main-nav .nav-contact:hover,
+  .theme-toggle:hover,.menu-toggle:hover,.page-cta a:hover{
+    animation-play-state:paused;
+  }
+}
+.button-primary:active,.button-outline:active,.contact-orb:active,.main-nav .nav-contact:active,
+.theme-toggle:active,.menu-toggle:active,.page-cta a:active{
+  animation-play-state:paused;
+  transform:translate3d(0,1px,0) scale(.985);
+}
+
+/* Keep every directional glyph inside the site's active emerald colour system. */
+.savan-icon,.savan-inline-icon,.direction-icon{
+  color:var(--accent);
+}
+.button-primary .savan-icon,.contact-orb .savan-icon,.main-nav .nav-contact .savan-icon{
+  color:currentColor;
+}
+.button-outline .savan-icon,.text-link .savan-icon,.interest-item .savan-icon,
+.footer-links .savan-icon,.contact-method .savan-icon,.page-cta .savan-icon{
+  color:var(--accent);
+}
+.button-primary .savan-icon,.contact-orb .savan-icon,.main-nav .nav-contact .savan-icon{
+  stroke:currentColor;
+}
+.text-link:hover{color:var(--accent)}
+.text-link .savan-icon{transition:transform .24s cubic-bezier(.2,.75,.25,1)}
+@media(hover:hover) and (pointer:fine){
+  .text-link:hover .savan-icon{transform:translate3d(2px,-2px,0)}
+}
+/* Prevent the Hero "A little about me" arrow from jumping on touch/tap. */
+.hero-ctas .text-link{
+  gap:12px;
+  transition:color .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.hero-ctas .text-link:active{gap:12px;transform:none}
+.hero-ctas .text-link .savan-icon{flex:0 0 auto;display:block}
+
+/* Slow ambient movement adds depth without competing with the content. */
+.art-orbit{animation:savan-orbit-drift 22s ease-in-out infinite alternate}
+.art-orbit.orbit-two{animation-duration:27s;animation-direction:alternate-reverse}
+.manifesto-shape{animation:savan-shape-drift 18s ease-in-out infinite alternate}
+@keyframes savan-orbit-drift{
+  from{translate:-2px 0;rotate:-1deg}
+  to{translate:3px -5px;rotate:1deg}
+}
+@keyframes savan-shape-drift{
+  from{transform:translate3d(0,0,0) rotate(24deg) scale(1)}
+  to{transform:translate3d(-8px,6px,0) rotate(28deg) scale(1.025)}
+}
+@media(prefers-reduced-motion:reduce){
+  .status-dot,.hero-footnote i,.button-primary,.button-outline,.contact-orb,.main-nav .nav-contact,
+  .theme-toggle,.menu-toggle,.page-cta a,.page-hero .button-primary,.page-hero .button-outline,
+  .art-orbit,.manifesto-shape{
+    animation:none!important;will-change:auto;
+  }
+  .hero-ctas .text-link .savan-icon{transition:none!important}
+}
