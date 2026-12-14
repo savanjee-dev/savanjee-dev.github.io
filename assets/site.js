@@ -97,14 +97,6 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMenu()}
 document.querySelectorAll("[data-year]").forEach(el=>el.textContent=String(new Date().getFullYear()));
 
 const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const reveal=document.querySelectorAll("[data-reveal]");
-if(reveal.length&&!reduce&&"IntersectionObserver"in window){
-  document.body.classList.add("reveal-ready");
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-    if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target)}
-  }),{threshold:.12,rootMargin:"0px 0px -35px 0px"});
-  reveal.forEach(el=>observer.observe(el));
-}
 
 /* SAVAN. 2.1 — expressive motion and connected navigation */
 const mobileMenu=window.matchMedia("(max-width: 680px)");
@@ -138,12 +130,23 @@ document.addEventListener("click",event=>{
 
 const extraReveal=document.querySelectorAll(".page-hero > *, .inner-section > *, .page-project, .principle-card, .contact-method, .archive-entry, .photo-hold");
 extraReveal.forEach(el=>el.setAttribute("data-reveal",""));
-if(extraReveal.length&&!reduce&&"IntersectionObserver"in window){
+
+/* Reveal only content below the opening viewport.
+   Everything already on the first screen is visible immediately on page entry. */
+const revealTargets=[...new Set([...document.querySelectorAll("[data-reveal]"),...extraReveal])];
+if(revealTargets.length&&!reduce&&"IntersectionObserver"in window){
+  const openingFold=window.innerHeight||document.documentElement.clientHeight;
+  revealTargets.forEach(el=>{
+    if(el.getBoundingClientRect().top<openingFold)el.classList.add("is-visible");
+  });
   document.body.classList.add("reveal-ready");
-  const extraObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
-    if(entry.isIntersecting){entry.target.classList.add("is-visible");extraObserver.unobserve(entry.target)}
-  }),{threshold:.12,rootMargin:"0px 0px -35px 0px"});
-  extraReveal.forEach(el=>extraObserver.observe(el));
+  const pendingReveal=revealTargets.filter(el=>!el.classList.contains("is-visible"));
+  if(pendingReveal.length){
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target)}
+    }),{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+    pendingReveal.forEach(el=>observer.observe(el));
+  }
 }
 
 })();

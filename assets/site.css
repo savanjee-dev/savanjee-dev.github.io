@@ -1004,3 +1004,59 @@ body:before{animation:none!important;will-change:auto!important;background-posit
     background-position:50% 50%!important;
   }
 }
+
+
+/* SAVAN. 3.0 — universal status-dot halo pulse.
+   Dot fills retain their original colours; only the surrounding halo breathes. */
+.status-dot,
+.hero-footnote i,
+.orbit-note:before,
+.project-status:before,
+.hub-status:before{
+  animation:savan-universal-dot-halo 2.6s ease-in-out infinite!important;
+  will-change:box-shadow;
+}
+.status-dot{--savan-dot-halo:#8eaa4f;background:#8eaa4f!important}
+.hero-footnote i{--savan-dot-halo:#9dbb65;background:#9dbb65!important}
+.orbit-note:before{--savan-dot-halo:var(--coral);background:var(--coral)!important}
+.project-status:before,
+.hub-status:before{--savan-dot-halo:var(--accent-bright)}
+.hero-footnote i{animation-delay:.55s!important}
+.orbit-note:before{animation-delay:1.1s!important}
+.project-status:before{animation-delay:.8s!important}
+.hub-status:before{animation-delay:1.35s!important}
+@keyframes savan-universal-dot-halo{
+  0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--savan-dot-halo,var(--accent-bright)) 24%,transparent)}
+  52%{box-shadow:0 0 0 7px color-mix(in srgb,var(--savan-dot-halo,var(--accent-bright)) 0%,transparent),0 0 12px color-mix(in srgb,var(--savan-dot-halo,var(--accent-bright)) 28%,transparent)}
+}
+@media(prefers-reduced-motion:reduce){
+  .status-dot,.hero-footnote i,.orbit-note:before,.project-status:before,.hub-status:before{
+    animation:none!important;will-change:auto;
+  }
+}
+
+
+/* SAVAN. 3.0 — keep the menu toggle visually paired with the theme toggle. */
+.theme-toggle,
+.menu-toggle{
+  background:var(--surface)!important;
+  border:1px solid var(--line)!important;
+  color:var(--ink)!important;
+  box-shadow:none!important;
+}
+.theme-toggle:hover,
+.menu-toggle:hover{
+  background:var(--surface-2)!important;
+  border-color:color-mix(in srgb,var(--accent) 42%,var(--line))!important;
+}
+.menu-toggle span{background:currentColor!important}
+html[data-theme="dark"] .theme-toggle,
+html[data-theme="dark"] .menu-toggle{
+  background:var(--surface)!important;
+  border-color:var(--line)!important;
+}
+html[data-theme="dark"] .theme-toggle:hover,
+html[data-theme="dark"] .menu-toggle:hover{
+  background:var(--surface-2)!important;
+  border-color:color-mix(in srgb,var(--accent-bright) 38%,var(--line))!important;
+}
