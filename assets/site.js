@@ -11,9 +11,9 @@ if(!themes.includes(theme))theme="system";
 const resolvedTheme=()=>theme==="system"?(systemPreference.matches?"dark":"light"):theme;
 const applyTheme=()=>{
   root.dataset.theme=theme;
-  if(themeLabel)themeLabel.textContent=theme[0].toUpperCase()+theme.slice(1);
+  if(themeLabel)themeLabel.textContent=resolvedTheme()[0].toUpperCase()+resolvedTheme().slice(1);
   if(themeIcon)themeIcon.textContent=theme==="light"?"☼":theme==="dark"?"☾":"◐";
-  if(themeButton)themeButton.title="Theme: "+theme[0].toUpperCase()+theme.slice(1);
+  if(themeButton){const nextTheme=resolvedTheme()==="dark"?"light":"dark";themeButton.title="Switch to "+nextTheme+" mode";themeButton.setAttribute("aria-label","Switch to "+nextTheme+" mode");themeButton.setAttribute("aria-pressed",String(resolvedTheme()==="dark"));}
   const meta=document.querySelector('meta[name="theme-color"]');
   if(meta)meta.content=resolvedTheme()==="dark"?"#10131b":"#f4f2ec";
   const canvas=document.querySelector("[data-drishyam-brand]");
@@ -30,7 +30,7 @@ const remountBrand=()=>{
 };
 applyTheme();
 themeButton?.addEventListener("click",()=>{
-  theme=themes[(themes.indexOf(theme)+1)%themes.length];
+  theme=resolvedTheme()==="dark"?"light":"dark";
   applyTheme();
   try{localStorage.setItem("savan-theme",theme)}catch(e){}
   remountBrand();
