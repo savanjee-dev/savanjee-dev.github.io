@@ -7,9 +7,9 @@ const themes=["system","dark","light"];
 let theme="system";
 try{theme=localStorage.getItem("savan-theme")||"system"}catch(e){}
 if(!themes.includes(theme))theme="system";
-const applyTheme=()=>{root.dataset.theme=theme;if(themeLabel)themeLabel.textContent=theme[0].toUpperCase()+theme.slice(1);if(themeIcon)themeIcon.textContent=theme==="light"?"☼":theme==="dark"?"☾":"◐";if(themeButton)themeButton.title="Theme: "+theme[0].toUpperCase()+theme.slice(1);};
+const resolvedTheme=()=>theme==="system"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):theme;\nconst applyTheme=()=>{root.dataset.theme=theme;if(themeLabel)themeLabel.textContent=theme[0].toUpperCase()+theme.slice(1);if(themeIcon)themeIcon.textContent=theme==="light"?"☼":theme==="dark"?"☾":"◐";if(themeButton)themeButton.title="Theme: "+theme[0].toUpperCase()+theme.slice(1);const meta=document.querySelector("meta[name=theme-color]");if(meta)meta.content=resolvedTheme()==="dark"?"#10131b":"#f4f2ec";const canvas=document.querySelector("[data-drishyam-brand]");if(canvas)canvas.dataset.theme=resolvedTheme();const fallback=document.querySelector(".brand-mark-fallback path");if(fallback)fallback.setAttribute("fill",resolvedTheme()==="dark"?"#f4f4f1":"#080808");};
 applyTheme();
-themeButton?.addEventListener("click",()=>{theme=themes[(themes.indexOf(theme)+1)%themes.length];applyTheme();try{localStorage.setItem("savan-theme",theme)}catch(e){}});
+themeButton?.addEventListener("click",()=>{theme=themes[(themes.indexOf(theme)+1)%themes.length];applyTheme();try{localStorage.setItem("savan-theme",theme)}catch(e){}const canvas=document.querySelector("[data-drishyam-brand]");if(canvas&&window.Drishyam3DLoader&&window.THREE){window.Drishyam3DLoader.dispose();canvas.dataset.theme=resolvedTheme();window.Drishyam3DLoader.mount(canvas,{theme:resolvedTheme(),duration:5200})}});
 const menuButton=document.querySelector("[data-menu-toggle]");
 const nav=document.querySelector("#main-nav");
 menuButton?.addEventListener("click",()=>{const open=menuButton.getAttribute("aria-expanded")==="true";menuButton.setAttribute("aria-expanded",String(!open));menuButton.setAttribute("aria-label",open?"Open navigation":"Close navigation");nav?.classList.toggle("is-open",!open)});
