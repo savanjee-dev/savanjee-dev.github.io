@@ -936,3 +936,71 @@ body:before{animation:none!important;will-change:auto!important;background-posit
     will-change:auto;
   }
 }
+
+
+/* SAVAN. 2.9 — remove the mobile menu accent rule, clarify arrow rings, and keep Hero text visibly alive. */
+/* The menu should have no decorative green underline in any navigation state. */
+.main-nav a:not(.nav-contact):after,
+.main-nav a:not(.nav-contact):hover:after,
+.main-nav a:not(.nav-contact).active:after{
+  content:none!important;
+  display:none!important;
+}
+
+/* Arrow wrappers are real circular controls, not just coloured SVG strokes. */
+.text-link .savan-inline-icon,
+.text-link span:has(>.savan-icon),
+.interest-item>b{
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  height:34px;
+  flex:0 0 34px;
+  border:1.6px solid var(--accent)!important;
+  border-radius:50%;
+  color:var(--accent)!important;
+  background:color-mix(in srgb,var(--accent) 9%,var(--surface))!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 10%,transparent),inset 0 0 10px color-mix(in srgb,var(--accent) 8%,transparent);
+}
+.text-link .savan-icon,
+.interest-item>b .savan-icon{
+  width:17px;
+  height:17px;
+  color:currentColor!important;
+  stroke:currentColor;
+}
+.text-link:hover .savan-inline-icon,
+.text-link:hover span:has(>.savan-icon),
+.interest-item:hover>b{
+  color:var(--bg)!important;
+  background:var(--accent)!important;
+  border-color:var(--accent)!important;
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 14%,transparent),0 0 18px color-mix(in srgb,var(--accent) 24%,transparent);
+}
+.art-open{
+  border:1.6px solid rgba(255,255,255,.9)!important;
+  box-shadow:0 0 0 3px rgba(255,255,255,.12),0 0 16px color-mix(in srgb,var(--accent) 18%,transparent);
+}
+.art-open .savan-icon{width:19px;height:19px;stroke:currentColor}
+.contact-orb b{
+  width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;
+  border:1.6px solid rgba(255,255,255,.9)!important;border-radius:50%;
+  box-shadow:0 0 0 3px rgba(255,255,255,.12);
+}
+.contact-orb b .savan-icon{width:18px;height:18px}
+
+/* Give the Hero highlight a clearly perceptible but calm, continuous motion. */
+.hero-v2 h1 .accent-word{
+  background-size:320% 100%!important;
+  animation:savan-highlight-flow 4.8s cubic-bezier(.45,0,.55,1) infinite!important,
+            savan-highlight-drift 3.6s ease-in-out infinite!important;
+  text-shadow:0 0 22px color-mix(in srgb,var(--accent) 18%,transparent);
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-v2 h1 .accent-word{
+    animation:none!important;
+    transform:none!important;
+    background-position:50% 50%!important;
+  }
+}
