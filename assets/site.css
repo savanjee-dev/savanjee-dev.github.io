@@ -1034,3 +1034,29 @@ body:before{animation:none!important;will-change:auto!important;background-posit
     animation:none!important;will-change:auto;
   }
 }
+
+
+/* SAVAN. 3.0 — keep the menu toggle visually paired with the theme toggle. */
+.theme-toggle,
+.menu-toggle{
+  background:var(--surface)!important;
+  border:1px solid var(--line)!important;
+  color:var(--ink)!important;
+  box-shadow:none!important;
+}
+.theme-toggle:hover,
+.menu-toggle:hover{
+  background:var(--surface-2)!important;
+  border-color:color-mix(in srgb,var(--accent) 42%,var(--line))!important;
+}
+.menu-toggle span{background:currentColor!important}
+html[data-theme="dark"] .theme-toggle,
+html[data-theme="dark"] .menu-toggle{
+  background:var(--surface)!important;
+  border-color:var(--line)!important;
+}
+html[data-theme="dark"] .theme-toggle:hover,
+html[data-theme="dark"] .menu-toggle:hover{
+  background:var(--surface-2)!important;
+  border-color:color-mix(in srgb,var(--accent-bright) 38%,var(--line))!important;
+}
