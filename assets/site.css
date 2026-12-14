@@ -417,3 +417,136 @@ html[data-theme="dark"] body:before{
 @media(prefers-reduced-motion:reduce){
   .hero-v2 h1,.page-hero h1,.hero-intro,.page-hero>p,.hero-ctas,.page-hero .button-primary,.page-hero .button-outline,.hero-footnote,.accent-word,.hero-v2 h1 .accent-word,.page-hero h1 .accent-word{animation:none!important;filter:none}
 }
+
+
+/* SAVAN. 2.4 — personal developer / creative-studio refinement */
+:root{
+  --accent:#087c55;
+  --accent-bright:#16a978;
+  --accent-soft:#a8d982;
+  --accent-deep:#075b40;
+  --accent-glow:color-mix(in srgb,var(--accent-bright) 19%,transparent);
+  --accent-halo:color-mix(in srgb,var(--accent-bright) 9%,transparent);
+  --float-shadow:0 9px 25px rgba(16,35,24,.10);
+  --float-shadow-hover:0 15px 34px rgba(16,35,24,.15);
+}
+html[data-theme="dark"]{
+  --accent:#3b9b70;
+  --accent-bright:#27845d;
+  --accent-soft:#83b878;
+  --accent-deep:#174d38;
+  --accent-glow:color-mix(in srgb,#27845d 17%,transparent);
+  --accent-halo:color-mix(in srgb,#27845d 8%,transparent);
+  --float-shadow:0 8px 24px rgba(0,0,0,.24);
+  --float-shadow-hover:0 13px 30px rgba(0,0,0,.32);
+}
+@media(prefers-color-scheme:dark){
+  html[data-theme="system"]{
+    --accent:#3b9b70;--accent-bright:#27845d;--accent-soft:#83b878;--accent-deep:#174d38;
+    --accent-glow:color-mix(in srgb,#27845d 17%,transparent);
+    --accent-halo:color-mix(in srgb,#27845d 8%,transparent);
+    --float-shadow:0 8px 24px rgba(0,0,0,.24);
+    --float-shadow-hover:0 13px 30px rgba(0,0,0,.32);
+  }
+}
+html[data-theme="dark"] .button-primary,
+html[data-theme="dark"] .contact-orb,
+html[data-theme="dark"] .main-nav .nav-contact{
+  background:#205f46;color:#edf7f0;
+  box-shadow:0 7px 18px rgba(0,0,0,.25),0 0 0 1px rgba(111,190,145,.10);
+}
+html[data-theme="dark"] .button-primary:hover,
+html[data-theme="dark"] .contact-orb:hover,
+html[data-theme="dark"] .main-nav .nav-contact:hover{
+  background:#287454;box-shadow:0 10px 24px rgba(0,0,0,.3),0 0 18px rgba(49,139,96,.14);
+}
+html[data-theme="dark"] .button-outline{
+  color:#e7f1e9;border-color:rgba(188,218,197,.35);
+}
+html[data-theme="dark"] .button-outline:hover{
+  background:rgba(40,116,84,.18);border-color:rgba(113,185,143,.6);
+}
+html[data-theme="dark"] .theme-toggle,
+html[data-theme="dark"] .menu-toggle{
+  background:#19221d;border-color:rgba(205,224,210,.15);
+}
+html[data-theme="dark"] .theme-toggle:hover,
+html[data-theme="dark"] .menu-toggle:hover{
+  background:#202c24;border-color:rgba(113,185,143,.3);
+}
+html[data-theme="dark"] .accent-word,
+html[data-theme="dark"] .hero-v2 h1 .accent-word,
+html[data-theme="dark"] .page-hero h1 em{
+  background:linear-gradient(105deg,#79bd91 0%,#4a9b70 52%,#a0c58a 100%);
+  background-size:180% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 0 7px rgba(47,132,91,.12));
+}
+@media(prefers-color-scheme:dark){
+  html[data-theme="system"] .button-primary,
+  html[data-theme="system"] .contact-orb,
+  html[data-theme="system"] .main-nav .nav-contact{background:#205f46;color:#edf7f0;box-shadow:0 7px 18px rgba(0,0,0,.25),0 0 0 1px rgba(111,190,145,.10)}
+  html[data-theme="system"] .button-primary:hover,
+  html[data-theme="system"] .contact-orb:hover,
+  html[data-theme="system"] .main-nav .nav-contact:hover{background:#287454;box-shadow:0 10px 24px rgba(0,0,0,.3),0 0 18px rgba(49,139,96,.14)}
+  html[data-theme="system"] .button-outline{color:#e7f1e9;border-color:rgba(188,218,197,.35)}
+  html[data-theme="system"] .button-outline:hover{background:rgba(40,116,84,.18);border-color:rgba(113,185,143,.6)}
+  html[data-theme="system"] .accent-word,html[data-theme="system"] .hero-v2 h1 .accent-word,html[data-theme="system"] .page-hero h1 em{background:linear-gradient(105deg,#79bd91 0%,#4a9b70 52%,#a0c58a 100%);background-size:180% 100%;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 7px rgba(47,132,91,.12))}
+}
+.main-nav a:not(.nav-contact){position:relative;padding-block:8px}
+.main-nav a:not(.nav-contact):after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--accent);transition:right .25s ease}
+.main-nav a:not(.nav-contact):hover:after,.main-nav a:not(.nav-contact).active:after{right:0}
+.button-primary,.button-outline,.contact-orb,.theme-toggle,.menu-toggle,.main-nav .nav-contact{
+  transition:transform .24s cubic-bezier(.2,.75,.25,1),background-color .24s,border-color .24s,box-shadow .24s,color .24s;
+}
+.button-primary{box-shadow:var(--float-shadow),0 0 0 1px var(--accent-halo)}
+.button-primary:hover{box-shadow:var(--float-shadow-hover),0 0 19px var(--accent-halo)}
+.button-primary:active,.button-outline:active,.contact-orb:active,.theme-toggle:active,.menu-toggle:active{transform:translateY(1px) scale(.98)}
+.button-outline{box-shadow:0 7px 20px rgba(0,0,0,.08)}
+.button-outline:hover{box-shadow:0 11px 25px rgba(0,0,0,.12)}
+:where(a,button,[role="button"]):focus-visible{outline:2px solid var(--accent-bright);outline-offset:4px}
+.hero-v2{gap:clamp(24px,4vw,58px)}
+.hero-art:before{background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 15%,transparent),color-mix(in srgb,var(--accent-soft) 17%,transparent))}
+.art-sphere{background:radial-gradient(circle at 32% 25%,#d4f0dc 0,#78b991 14%,#287c59 43%,#15533d 73%,#103a2d 100%);box-shadow:inset -25px -30px 50px rgba(4,36,23,.42),inset 12px 14px 30px rgba(255,255,255,.34),0 30px 55px rgba(24,103,68,.18)}
+.sphere-cut{background:linear-gradient(120deg,#d9e8a2,#8ebd72)}
+.art-orbit{border-color:color-mix(in srgb,var(--accent) 28%,transparent)}
+.spark-two{color:var(--accent-bright)}
+.project-card,.page-project{transition:transform .28s cubic-bezier(.2,.75,.25,1),border-color .28s,box-shadow .28s}
+.project-card:hover{transform:translateY(-3px)}
+.project-card .project-art{box-shadow:inset 0 0 0 1px rgba(255,255,255,.035)}
+.page-project:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 35%,var(--line));box-shadow:var(--float-shadow-hover)}
+.project-card:hover .project-card-info h3,.page-project:hover .project-card-info h3{color:var(--accent)}
+.project-card-info h3,.page-project .project-card-info h3{transition:color .22s}
+.manifesto-section{background:#183c30}
+.manifesto-section:before{background:radial-gradient(ellipse at 82% 0%,rgba(122,190,145,.22),transparent 46%),linear-gradient(125deg,#142d25,#1b4936 58%,#17372b)}
+.manifesto-line span,.aside-mark{color:#b7d69b}
+.manifesto-section .eyebrow-v2,.aside-caption{color:#c3d9c8}
+.manifesto-shape{border-color:rgba(209,236,216,.15);box-shadow:0 0 0 35px rgba(209,236,216,.025),0 0 0 70px rgba(209,236,216,.018)}
+.contact-band{border:1px solid color-mix(in srgb,var(--accent) 10%,var(--line))}
+.contact-orb{background:var(--accent-deep);box-shadow:var(--float-shadow),0 0 0 1px var(--accent-halo)}
+.contact-orb:hover{box-shadow:var(--float-shadow-hover),0 0 22px var(--accent-halo)}
+.interest-item{transition:padding .22s,background .22s,color .22s}
+.interest-item:hover{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.interest-item b{transition:transform .22s,color .22s}
+.interest-item:hover b{transform:translate(3px,-3px);color:var(--accent-bright)}
+.art-open{display:grid;place-items:center}
+.art-open .savan-icon{width:18px;height:18px;transition:transform .22s}
+.project-card:hover .art-open .savan-icon,.page-project:hover .art-open .savan-icon{transform:translate(2px,-2px)}
+.footer-links a,.contact-method a,.text-link{transition:color .2s,gap .2s,transform .2s}
+@media(max-width:680px){
+  .hero-v2{padding-top:62px;gap:8px}
+  .hero-art{min-height:285px}
+  .hero-footnote{margin-top:42px}
+  .project-grid{gap:26px}
+  .project-card:first-child .project-art{height:300px}
+  .project-art{height:250px}
+  .project-card-info{padding-top:15px}
+  .section-v2{padding:72px 0}
+  .section-heading{align-items:flex-start;flex-direction:column;gap:16px;margin-bottom:30px}
+  .manifesto-section{grid-template-columns:1fr;gap:28px;padding:38px 25px}
+  .manifesto-aside{border-left:0;border-top:1px solid rgba(255,255,255,.22);padding:22px 0 0}
+  .contact-band{margin-bottom:65px}
+}
+@media(prefers-reduced-motion:reduce){
+  .main-nav a:after,.project-card,.page-project,.button-primary,.button-outline,.contact-orb,.theme-toggle,.menu-toggle,.interest-item,.interest-item b,.art-open .savan-icon{transition:none!important}
+}
