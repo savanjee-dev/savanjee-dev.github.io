@@ -1127,12 +1127,6 @@ html[data-theme="dark"]{
     --savan-arrow-fill:rgba(84,240,165,.15);
   }
 }
-html[data-theme="dark"] .text-link .savan-inline-icon,
-html[data-theme="dark"] .text-link span:has(>.savan-icon),
-html[data-theme="dark"] .interest-item>b,
-html[data-theme="dark"] .button-outline span:has(>.savan-icon),
-html[data-theme="dark"] .button-outline .savan-inline-icon,
-html[data-theme="dark"] .art-open,
 @media(prefers-color-scheme:dark){
   html[data-theme="system"] .text-link .savan-inline-icon,
   html[data-theme="system"] .text-link span:has(>.savan-icon),
