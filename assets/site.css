@@ -169,3 +169,54 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
  .button-primary,.button-outline,.theme-toggle,.menu-toggle,.main-nav .nav-contact,.contact-orb,.project-card,.archive-entry,.text-link,.interest-item,.page-cta a{transition:none}
 }
+
+
+/* SAVAN. 2.1 — expressive motion system */
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:340ms;animation-timing-function:cubic-bezier(.2,.75,.25,1)}
+::view-transition-old(root){animation:savan-page-exit 260ms cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:savan-page-enter 360ms cubic-bezier(.2,.75,.25,1) both}
+html[data-navigation-kind="project"]::view-transition-new(root){animation-name:savan-project-enter;animation-duration:250ms}
+@keyframes savan-page-exit{to{opacity:0;transform:translateX(-1.2%) scale(.99)}}
+@keyframes savan-page-enter{from{opacity:0;transform:translateX(1.6%) scale(.99)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes savan-project-enter{from{opacity:0;transform:translateY(9px) scale(.995)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Mobile navigation unfolds from its anchor instead of snapping into view. */
+@media(max-width:680px){
+ .main-nav{display:flex;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(-9px) scale(.975);transform-origin:top center;transition:opacity .32s cubic-bezier(.2,.75,.25,1),transform .38s cubic-bezier(.2,.75,.25,1),visibility 0s linear .38s}
+ .main-nav.is-open{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0) scale(1);transition-delay:0s}
+ .main-nav a{opacity:0;transform:translateY(-7px);transition:opacity .24s ease,transform .34s cubic-bezier(.2,.75,.25,1),background-color .2s,border-color .2s}
+ .main-nav.is-open a{opacity:1;transform:translateY(0)}
+ .main-nav.is-open a:nth-child(1){transition-delay:35ms}
+ .main-nav.is-open a:nth-child(2){transition-delay:85ms}
+ .main-nav.is-open a:nth-child(3){transition-delay:135ms}
+ .main-nav.is-open a:nth-child(4){transition-delay:185ms}
+ .main-nav.is-open a:nth-child(5){transition-delay:235ms}
+ .main-nav:not(.is-open) a{transition-delay:0ms}
+ .menu-toggle span{transform-origin:center;transition:transform .32s cubic-bezier(.2,.8,.2,1),width .2s ease}
+}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(3.25px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+
+/* Continuous, low-amplitude movement gives the hero artwork a living rhythm. */
+.art-orbit{animation:orbit-drift 18s ease-in-out infinite}
+.orbit-two{animation:orbit-drift 22s ease-in-out infinite reverse}
+.art-disc{animation:disc-float 8s ease-in-out infinite}
+.orbit-note{animation:note-float 7s ease-in-out infinite}
+.note-two{animation-delay:-2.3s}
+.note-three{animation-delay:-4.4s}
+@keyframes orbit-drift{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes disc-float{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -11px;rotate:5deg}}
+@keyframes note-float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+
+/* Scroll reveals use a restrained stagger for collections of work. */
+.project-grid .project-card[data-reveal]:nth-child(2){transition-delay:65ms}
+.project-grid .project-card[data-reveal]:nth-child(3){transition-delay:125ms}
+.project-grid .project-card[data-reveal]:nth-child(4){transition-delay:185ms}
+@media(prefers-reduced-motion:reduce){
+ ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}
+ .main-nav,.main-nav a{transition:none!important;transform:none!important}
+ .main-nav:not(.is-open){visibility:hidden;opacity:0}
+ .main-nav.is-open{visibility:visible;opacity:1}
+ .art-orbit,.art-disc,.orbit-note{animation:none!important;translate:none!important;rotate:none!important}
+}
