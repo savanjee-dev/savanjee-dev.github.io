@@ -644,3 +644,7 @@ html[data-theme="dark"] .page-hero h1 em{
   }
   .hero-ctas .text-link .savan-icon{transition:none!important}
 }
+
+@media(hover:none){
+  .hero-ctas .text-link:hover{gap:12px;color:inherit}
+}
