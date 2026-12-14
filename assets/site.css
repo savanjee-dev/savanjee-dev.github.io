@@ -24,3 +24,16 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#10131b;--surface:#191e2a;--surfa
 .brand-3d{display:block;width:29px;height:29px;flex:0 0 29px;background:transparent;overflow:visible;filter:drop-shadow(0 2px 7px color-mix(in srgb,var(--blue) 20%,transparent))}
 .brand-3d.brand-mark-fallback{width:29px;height:29px;flex-basis:29px}
 @media(max-width:680px){.brand-3d,.brand-3d.brand-mark-fallback{width:26px;height:26px;flex-basis:26px}}
+
+/* Four-project rhythm: one featured card followed by a balanced trio. */
+.project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.project-card:first-child{grid-column:span 3}
+.project-card:first-child .project-art{height:430px}
+.universe-art{background:radial-gradient(ellipse at 50% 50%,#384d7a,#18233e 58%,#10182a)}
+.universe-poster{width:145px;height:195px;border-radius:12px;background:linear-gradient(145deg,#f0d6a7,#c27d5c 45%,#394b73 46%,#1b2949);box-shadow:0 24px 45px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:15px 10px;color:#18233e;transform:rotate(-7deg);border:1px solid rgba(255,255,255,.45);position:relative;z-index:1}
+.universe-poster span{font:700 11px var(--display);letter-spacing:.14em}
+.universe-poster b{font:700 23px/.92 var(--display);letter-spacing:-.07em;text-align:center}
+.universe-poster i{font:8px var(--mono);font-style:normal;letter-spacing:.12em}
+.universe-star{position:absolute;font-size:90px;color:rgba(238,222,185,.32);right:18%;top:12%;animation:spin 36s linear infinite}
+.status-live{background:color-mix(in srgb,#8eaa4f 18%,transparent);color:color-mix(in srgb,#56712c 85%,var(--ink))}
+@media(max-width:680px){.project-grid{grid-template-columns:1fr}.project-card:first-child{grid-column:auto}.project-card:first-child .project-art{height:300px}}
