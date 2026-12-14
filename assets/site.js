@@ -12,10 +12,10 @@ const resolvedTheme=()=>theme==="system"?(systemPreference.matches?"dark":"light
 const applyTheme=()=>{
   root.dataset.theme=theme;
   if(themeLabel)themeLabel.textContent=resolvedTheme()[0].toUpperCase()+resolvedTheme().slice(1);
-  if(themeIcon)themeIcon.textContent=theme==="light"?"☼":theme==="dark"?"☾":"◐";
+  if(themeIcon){const dark=resolvedTheme()==="dark";const shape=dark?'<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';themeIcon.innerHTML='<svg class="savan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+shape+'</svg>';}
   if(themeButton){const nextTheme=resolvedTheme()==="dark"?"light":"dark";themeButton.title="Switch to "+nextTheme+" mode";themeButton.setAttribute("aria-label","Switch to "+nextTheme+" mode");themeButton.setAttribute("aria-pressed",String(resolvedTheme()==="dark"));}
   const meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.content=resolvedTheme()==="dark"?"#10131b":"#f4f2ec";
+  if(meta)meta.content=resolvedTheme()==="dark"?"#101512":"#f5f7f3";
   const canvas=document.querySelector("[data-drishyam-brand]");
   if(canvas)canvas.dataset.theme=resolvedTheme();
   const fallback=document.querySelector(".brand-mark-fallback path");
@@ -57,15 +57,24 @@ document.querySelectorAll('a span,button span,a b,button b,.art-open,.interest-i
   el.innerHTML=makeSavanIcon(arrowMap[glyph]);
   if(el.classList.contains('scroll-cue'))el.classList.add('direction-icon');
 });
-const setThemeGlyph=()=>{
-  if(!themeIcon)return;
-  const dark=resolvedTheme()==='dark';
-  const shape=dark
-    ?'<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/>'
-    :'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
-  themeIcon.innerHTML='<svg class="savan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+shape+'</svg>';
-};
-setThemeGlyph();
+
+/* Convert remaining plain-text arrows in links into the same crafted icon set. */
+document.querySelectorAll('a,button,[role="button"]').forEach(control=>{
+  Array.from(control.childNodes).forEach(node=>{
+    if(node.nodeType!==Node.TEXT_NODE||!/[↗↘→↓↑]/.test(node.textContent))return;
+    const fragment=document.createDocumentFragment();
+    node.textContent.split(/([↗↘→↓↑])/).forEach(part=>{
+      if(arrowMap[part]){
+        const wrapper=document.createElement('span');
+        wrapper.className='savan-inline-icon';
+        wrapper.innerHTML=makeSavanIcon(arrowMap[part]);
+        fragment.appendChild(wrapper);
+      }else if(part)fragment.appendChild(document.createTextNode(part));
+    });
+    node.replaceWith(fragment);
+  });
+});
+
 
 if(systemPreference.addEventListener)systemPreference.addEventListener("change",onSystemThemeChange);
 else if(systemPreference.addListener)systemPreference.addListener(onSystemThemeChange);
