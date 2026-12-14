@@ -83,7 +83,7 @@ window.Drishyam3DLoader={mount,pause(){if(activeInstance)activeInstance.pause();
 function mountPageBrand(){
  const canvas=document.querySelector("[data-drishyam-brand]");
  if(!canvas)return;
- const theme=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";
+ const theme=canvas.dataset.theme||(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
  if(window.THREE&&THREE.SVGLoader&&THREE.WebGLRenderer){
   const instance=mount(canvas,{theme:theme,duration:5200});
   if(instance)return;
