@@ -53,3 +53,170 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#10131b;--surface:#191e2a;--surfa
 .archive-entry b{flex:0 0 auto;font-size:27px;font-weight:400;color:var(--blue);transition:transform .22s}
 .archive-entry:hover b{transform:translate(3px,-3px)}
 @media(max-width:680px){.archive-entry{padding:22px 20px;gap:15px}.archive-entry p{font-size:12px}.photo-hold{padding:34px 22px}}
+
+
+/* SAVAN. 2.1 — stronger Material 3 Expressive affordances */
+:root{--outline-strong:rgba(23,26,34,.34);--outline-soft:rgba(23,26,34,.18)}
+html[data-theme="dark"]{--outline-strong:rgba(244,244,241,.48);--outline-soft:rgba(244,244,241,.22)}
+@media(prefers-color-scheme:dark){html[data-theme="system"]{--outline-strong:rgba(244,244,241,.48);--outline-soft:rgba(244,244,241,.22)}}
+:where(a,button,[role="button"]):focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:16px}
+.hero-v2 h1,.page-hero h1{font-weight:700;letter-spacing:-.078em}
+.section-heading h2,.inner-section h2,.contact-band h2{font-weight:700}
+.manifesto-line{font-weight:600}
+.project-card-info h3{font-weight:700}
+.main-nav a:not(.nav-contact){padding:10px 14px;border:1.5px solid transparent;border-radius:999px;font-weight:650;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.main-nav a:not(.nav-contact):hover,.main-nav a.active{background:var(--surface);border-color:var(--outline-soft);color:var(--ink)}
+.main-nav .nav-contact{padding:12px 19px;border:1.5px solid var(--ink);font-weight:750;box-shadow:0 4px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.main-nav .nav-contact:hover{box-shadow:0 6px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.button-primary,.button-outline{min-height:54px;padding:9px 10px 9px 22px;gap:20px;border:2px solid var(--blue);font-size:14px;font-weight:800;letter-spacing:-.01em;box-shadow:0 5px 0 color-mix(in srgb,var(--blue) 24%,transparent),0 12px 24px color-mix(in srgb,var(--blue) 18%,transparent)}
+.button-primary span,.button-outline span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.2);font-size:20px;line-height:1;transition:transform .22s,background .22s}
+.button-primary:hover span,.button-outline:hover span{transform:translate(2px,-2px) rotate(8deg);background:rgba(255,255,255,.3)}
+.button-primary:active,.button-outline:active{transform:translateY(2px);box-shadow:0 2px 0 color-mix(in srgb,var(--blue) 24%,transparent)}
+.button-outline{border:2px solid rgba(255,255,255,.82);box-shadow:0 5px 0 rgba(0,0,0,.16);padding-left:22px}
+.text-link{font-size:14px;font-weight:750;border-bottom:2px solid var(--outline-strong);padding:4px 0 7px;gap:13px}
+.text-link span{width:27px;height:27px;display:grid;place-items:center;border:1.5px solid var(--outline-strong);border-radius:50%;font-size:16px;line-height:1;transition:transform .2s,background .2s,border-color .2s}
+.text-link:hover span{transform:translate(2px,-2px);background:color-mix(in srgb,var(--blue) 12%,var(--surface));border-color:var(--blue)}
+.theme-toggle,.menu-toggle{border:1.5px solid var(--outline-strong);box-shadow:0 3px 0 var(--outline-soft);font-weight:700}
+.project-card{border:2px solid transparent;border-radius:36px;padding:0 0 12px;transition:border-color .22s,background .22s,transform .22s,box-shadow .22s}
+.project-card:hover,.project-card:focus-visible{border-color:var(--blue);background:var(--surface);box-shadow:0 12px 30px color-mix(in srgb,var(--blue) 13%,transparent);transform:translateY(-3px)}
+.project-card .project-art,.project-card:first-child .project-art{border-radius:30px;transition:transform .3s,border-radius .3s}
+.project-card:hover .project-art{transform:scale(.985)}
+.art-open{width:48px;height:48px;top:20px;right:20px;border:2px solid rgba(255,255,255,.9);background:rgba(13,18,32,.3);backdrop-filter:blur(12px);font-size:22px;font-weight:700;box-shadow:0 5px 16px rgba(0,0,0,.2)}
+.project-card:hover .art-open{background:var(--blue);border-color:#fff;transform:rotate(45deg) scale(1.06)}
+.project-card-info{padding-left:18px;padding-right:18px}
+.project-card-info h3{font-size:clamp(29px,3.2vw,39px)}
+.project-status{border:1px solid currentColor;font-weight:600}
+.interest-item{border-bottom:1.5px solid var(--outline-soft)}
+.interest-item strong{font-weight:700}
+.interest-item b{width:30px;height:30px;border:1.5px solid var(--outline-strong);border-radius:50%;display:grid;place-items:center;font-weight:700}
+.contact-orb{border:2px solid rgba(255,255,255,.88);box-shadow:0 7px 0 color-mix(in srgb,var(--blue) 28%,transparent),0 18px 35px color-mix(in srgb,var(--blue) 28%,transparent)}
+.contact-orb b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);font-weight:700}
+.archive-entry,.principle-card,.page-project{border:1.5px solid var(--outline-soft)}
+.archive-entry:hover{border:2px solid var(--blue)}
+.page-cta{border:1.5px solid var(--outline-soft)}
+.eyebrow-v2{font-weight:500}
+@media(max-width:680px){
+ .main-nav a:not(.nav-contact){padding:12px 14px;border:1px solid var(--outline-soft)}
+ .hero-v2 h1,.page-hero h1{font-weight:700}
+ .button-primary,.button-outline{min-height:52px;font-size:14px}
+ .project-card{border-radius:30px}
+ .project-card .project-art,.project-card:first-child .project-art{border-radius:25px}
+ .project-card-info{padding-left:14px;padding-right:14px}
+ .art-open{width:44px;height:44px}
+}
+
+
+/* SAVAN. 2.1 — art direction and expressive section rhythm */
+.hero-v2{isolation:isolate}
+.hero-copy-v2{max-width:690px}
+.hero-v2 h1{font-weight:700;text-wrap:balance}
+.accent-word{text-shadow:0 2px 0 color-mix(in srgb,var(--blue) 12%,transparent)}
+.accent-word:after{content:"";position:absolute;left:2%;right:1%;bottom:-.08em;height:.075em;border-radius:999px;background:var(--coral);transform:rotate(-2deg);opacity:.9}
+.hero-art{overflow:visible}
+.hero-art:after{content:"";position:absolute;inset:9% 2%;z-index:-1;border-radius:48%;background:repeating-linear-gradient(0deg,transparent 0 31px,color-mix(in srgb,var(--blue) 7%,transparent) 32px),repeating-linear-gradient(90deg,transparent 0 31px,color-mix(in srgb,var(--blue) 7%,transparent) 32px);mask-image:radial-gradient(ellipse,black 0%,transparent 72%);pointer-events:none}
+.orbit-note{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;padding:9px 13px;border:1.5px solid color-mix(in srgb,var(--blue) 34%,var(--outline-soft));border-radius:999px;background:color-mix(in srgb,var(--surface) 84%,transparent);color:var(--muted);box-shadow:0 8px 22px rgba(20,30,60,.10);backdrop-filter:blur(12px);font:9px var(--mono);letter-spacing:.12em;white-space:nowrap}
+.orbit-note b{color:var(--ink);font:700 10px var(--body);letter-spacing:.08em}
+.orbit-note:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px color-mix(in srgb,var(--coral) 15%,transparent)}
+.note-one{top:13%;left:0;transform:rotate(-6deg)}
+.note-two{top:48%;right:-1%;transform:rotate(5deg)}
+.note-three{bottom:12%;left:10%;transform:rotate(-3deg)}
+.section-heading .eyebrow-v2,.inner-section>.eyebrow-v2{display:inline-flex;padding:7px 11px;border:1.5px solid var(--outline-soft);border-radius:999px;background:var(--surface);font-weight:700;color:var(--blue)}
+.section-heading h2,.inner-section h2,.contact-band h2{font-weight:700}
+.project-card{background:color-mix(in srgb,var(--surface) 50%,transparent)}
+.project-card-info{align-items:center}
+.project-card-info h3{font-weight:700;letter-spacing:-.075em}
+.project-status{padding:8px 11px;font-weight:750}
+.manifesto-section{border:1.5px solid rgba(255,255,255,.22);box-shadow:0 18px 42px rgba(22,37,83,.16)}
+.interest-item{grid-template-columns:60px 1.1fr 1fr 34px;min-height:82px}
+.interest-item b{transition:transform .22s,background .22s,color .22s}
+.interest-item:hover b{transform:translate(2px,-2px);background:var(--blue);color:#fff;border-color:var(--blue)}
+@media(max-width:680px){
+ .hero-art{min-height:320px;margin-top:4px}
+ .hero-art:after{inset:8% 0}
+ .orbit-note{padding:7px 10px;font-size:8px;gap:7px}
+ .note-one{top:7%;left:-2%}
+ .note-two{top:48%;right:-2%}
+ .note-three{bottom:6%;left:5%}
+ .section-heading .eyebrow-v2,.inner-section>.eyebrow-v2{font-size:9px}
+ .interest-item{grid-template-columns:30px 1fr 30px;gap:10px;padding:20px 2px}
+ .interest-item small{grid-column:2;grid-row:2;margin-top:-7px}
+ .interest-item b{grid-column:3;grid-row:1 / span 2}
+}
+@media(prefers-reduced-motion:reduce){.orbit-note{transform:none}}
+
+
+/* SAVAN. 2.1 — tactile press feedback and aligned wordmark */
+html,body,*{-webkit-tap-highlight-color:transparent}
+.wordmark{align-items:baseline}
+.wordmark .brand-3d{align-self:center}
+.wordmark span{font-size:.92em;line-height:1;vertical-align:baseline;position:relative;top:0;margin-left:1px}
+:where(a,button,[role="button"]){touch-action:manipulation}
+:where(a,button,[role="button"]):focus{outline:none}
+:where(a,button,[role="button"]):focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:18px}
+.button-primary,.button-outline,.theme-toggle,.menu-toggle,.main-nav .nav-contact,.contact-orb,.project-card,.archive-entry,.text-link,.interest-item,.page-cta a{
+  transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s ease,border-color .16s ease,background-color .16s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.button-primary:active,.button-outline:active,.theme-toggle:active,.menu-toggle:active,.main-nav .nav-contact:active,.contact-orb:active,.project-card:active,.archive-entry:active,.text-link:active,.interest-item:active,.page-cta a:active{
+  transform:translateY(3px) scale(.985);
+  box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 18%,transparent),0 3px 8px rgba(0,0,0,.10);
+  transition-duration:.08s;
+}
+.theme-toggle:active,.menu-toggle:active{border-color:var(--blue)}
+.button-primary:active,.button-outline:active{box-shadow:0 1px 0 color-mix(in srgb,var(--blue) 30%,transparent),inset 0 2px 5px rgba(0,0,0,.12)}
+.contact-orb:active{box-shadow:0 2px 8px color-mix(in srgb,var(--blue) 25%,transparent)}
+.project-card:active,.archive-entry:active{border-color:var(--blue)}
+@media(prefers-reduced-motion:reduce){
+ .button-primary,.button-outline,.theme-toggle,.menu-toggle,.main-nav .nav-contact,.contact-orb,.project-card,.archive-entry,.text-link,.interest-item,.page-cta a{transition:none}
+}
+
+
+/* SAVAN. 2.1 — expressive motion system */
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:340ms;animation-timing-function:cubic-bezier(.2,.75,.25,1)}
+::view-transition-old(root){animation:savan-page-exit 260ms cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:savan-page-enter 360ms cubic-bezier(.2,.75,.25,1) both}
+html[data-navigation-kind="project"]::view-transition-new(root){animation-name:savan-project-enter;animation-duration:250ms}
+@keyframes savan-page-exit{to{opacity:0;transform:translateX(-1.2%) scale(.99)}}
+@keyframes savan-page-enter{from{opacity:0;transform:translateX(1.6%) scale(.99)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes savan-project-enter{from{opacity:0;transform:translateY(9px) scale(.995)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Mobile navigation unfolds from its anchor instead of snapping into view. */
+@media(max-width:680px){
+ .main-nav{display:flex;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(-9px) scale(.975);transform-origin:top center;transition:opacity .32s cubic-bezier(.2,.75,.25,1),transform .38s cubic-bezier(.2,.75,.25,1),visibility 0s linear .38s}
+ .main-nav.is-open{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0) scale(1);transition-delay:0s}
+ .main-nav a{opacity:0;transform:translateY(-7px);transition:opacity .24s ease,transform .34s cubic-bezier(.2,.75,.25,1),background-color .2s,border-color .2s}
+ .main-nav.is-open a{opacity:1;transform:translateY(0)}
+ .main-nav.is-open a:nth-child(1){transition-delay:35ms}
+ .main-nav.is-open a:nth-child(2){transition-delay:85ms}
+ .main-nav.is-open a:nth-child(3){transition-delay:135ms}
+ .main-nav.is-open a:nth-child(4){transition-delay:185ms}
+ .main-nav.is-open a:nth-child(5){transition-delay:235ms}
+ .main-nav:not(.is-open) a{transition-delay:0ms}
+ .menu-toggle span{transform-origin:center;transition:transform .32s cubic-bezier(.2,.8,.2,1),width .2s ease}
+}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(3.25px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+
+/* Continuous, low-amplitude movement gives the hero artwork a living rhythm. */
+.art-orbit{animation:orbit-drift 18s ease-in-out infinite}
+.orbit-two{animation:orbit-drift 22s ease-in-out infinite reverse}
+.art-disc{animation:disc-float 8s ease-in-out infinite}
+.orbit-note{animation:note-float 7s ease-in-out infinite}
+.note-two{animation-delay:-2.3s}
+.note-three{animation-delay:-4.4s}
+@keyframes orbit-drift{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes disc-float{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -11px;rotate:5deg}}
+@keyframes note-float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+
+/* Scroll reveals use a restrained stagger for collections of work. */
+.project-grid .project-card[data-reveal]:nth-child(2){transition-delay:65ms}
+.project-grid .project-card[data-reveal]:nth-child(3){transition-delay:125ms}
+.project-grid .project-card[data-reveal]:nth-child(4){transition-delay:185ms}
+@media(prefers-reduced-motion:reduce){
+ ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}
+ .main-nav,.main-nav a{transition:none!important;transform:none!important}
+ .main-nav:not(.is-open){visibility:hidden;opacity:0}
+ .main-nav.is-open{visibility:visible;opacity:1}
+ .art-orbit,.art-disc,.orbit-note{animation:none!important;translate:none!important;rotate:none!important}
+}

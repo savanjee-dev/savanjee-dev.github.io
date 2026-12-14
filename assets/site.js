@@ -11,9 +11,9 @@ if(!themes.includes(theme))theme="system";
 const resolvedTheme=()=>theme==="system"?(systemPreference.matches?"dark":"light"):theme;
 const applyTheme=()=>{
   root.dataset.theme=theme;
-  if(themeLabel)themeLabel.textContent=theme[0].toUpperCase()+theme.slice(1);
+  if(themeLabel)themeLabel.textContent=resolvedTheme()[0].toUpperCase()+resolvedTheme().slice(1);
   if(themeIcon)themeIcon.textContent=theme==="light"?"☼":theme==="dark"?"☾":"◐";
-  if(themeButton)themeButton.title="Theme: "+theme[0].toUpperCase()+theme.slice(1);
+  if(themeButton){const nextTheme=resolvedTheme()==="dark"?"light":"dark";themeButton.title="Switch to "+nextTheme+" mode";themeButton.setAttribute("aria-label","Switch to "+nextTheme+" mode");themeButton.setAttribute("aria-pressed",String(resolvedTheme()==="dark"));}
   const meta=document.querySelector('meta[name="theme-color"]');
   if(meta)meta.content=resolvedTheme()==="dark"?"#10131b":"#f4f2ec";
   const canvas=document.querySelector("[data-drishyam-brand]");
@@ -30,7 +30,7 @@ const remountBrand=()=>{
 };
 applyTheme();
 themeButton?.addEventListener("click",()=>{
-  theme=themes[(themes.indexOf(theme)+1)%themes.length];
+  theme=resolvedTheme()==="dark"?"light":"dark";
   applyTheme();
   try{localStorage.setItem("savan-theme",theme)}catch(e){}
   remountBrand();
@@ -65,4 +65,45 @@ if(reveal.length&&!reduce&&"IntersectionObserver"in window){
   }),{threshold:.12,rootMargin:"0px 0px -35px 0px"});
   reveal.forEach(el=>observer.observe(el));
 }
+
+/* SAVAN. 2.1 — expressive motion and connected navigation */
+const mobileMenu=window.matchMedia("(max-width: 680px)");
+const closeMenuOnOutside=event=>{
+  if(menuButton?.getAttribute("aria-expanded")==="true"&&!nav?.contains(event.target)&&!menuButton?.contains(event.target))closeMenu();
+};
+document.addEventListener("pointerdown",closeMenuOnOutside);
+const onMenuViewportChange=event=>{if(!event.matches)closeMenu()};
+if(mobileMenu.addEventListener)mobileMenu.addEventListener("change",onMenuViewportChange);
+else if(mobileMenu.addListener)mobileMenu.addListener(onMenuViewportChange);
+
+const navigationKind=(()=>{
+  try{
+    const saved=sessionStorage.getItem("savan-nav-kind");
+    sessionStorage.removeItem("savan-nav-kind");
+    return saved==="project"?"project":"full";
+  }catch(e){return "full"}
+})();
+root.dataset.navigationKind=navigationKind;
+document.addEventListener("click",event=>{
+  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  const link=event.target.closest?.("a[href]");
+  if(!link||link.target==="_blank"||link.hasAttribute("download"))return;
+  let destination;
+  try{destination=new URL(link.href,window.location.href)}catch(e){return}
+  if(destination.origin!==window.location.origin)return;
+  if(destination.pathname===location.pathname&&destination.search===location.search&&destination.hash)return;
+  const isProject=link.matches(".project-card,.page-project")||(Boolean(destination.hash)&&destination.pathname!==location.pathname);
+  try{sessionStorage.setItem("savan-nav-kind",isProject?"project":"full")}catch(e){}
+},true);
+
+const extraReveal=document.querySelectorAll(".page-hero > *, .inner-section > *, .page-project, .principle-card, .contact-method, .archive-entry, .photo-hold");
+extraReveal.forEach(el=>el.setAttribute("data-reveal",""));
+if(extraReveal.length&&!reduce&&"IntersectionObserver"in window){
+  document.body.classList.add("reveal-ready");
+  const extraObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add("is-visible");extraObserver.unobserve(entry.target)}
+  }),{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+  extraReveal.forEach(el=>extraObserver.observe(el));
+}
+
 })();
