@@ -1069,6 +1069,8 @@ html[data-theme="dark"] .menu-toggle:hover{
   animation:savan-interaction-glow 3.8s ease-in-out infinite!important;
   transform:none!important;
 }
+ .theme-toggle:active,
+.menu-toggle:active{transform:scale(.96)!important}
 .theme-toggle:hover,
 .menu-toggle:hover,
 .theme-toggle:focus-visible,
@@ -1078,14 +1080,8 @@ html[data-theme="dark"] .menu-toggle:hover{
              0 0 18px color-mix(in srgb,var(--accent-bright) 30%,transparent)!important;
 }
 @keyframes savan-interaction-glow{
-  0%,100%{
-    box-shadow:0 0 0 0 color-mix(in srgb,var(--accent-bright) 0%,transparent),
-               0 0 7px color-mix(in srgb,var(--accent-bright) 10%,transparent);
-  }
-  50%{
-    box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-bright) 13%,transparent),
-               0 0 17px color-mix(in srgb,var(--accent-bright) 23%,transparent);
-  }
+  0%,100%{filter:drop-shadow(0 0 2px color-mix(in srgb,var(--accent-bright) 10%,transparent))}
+  50%{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--accent-bright) 32%,transparent))}
 }
 
 /* A restrained ambient glow belongs to the main calls to action, not every link. */
