@@ -53,3 +53,54 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#10131b;--surface:#191e2a;--surfa
 .archive-entry b{flex:0 0 auto;font-size:27px;font-weight:400;color:var(--blue);transition:transform .22s}
 .archive-entry:hover b{transform:translate(3px,-3px)}
 @media(max-width:680px){.archive-entry{padding:22px 20px;gap:15px}.archive-entry p{font-size:12px}.photo-hold{padding:34px 22px}}
+
+
+/* SAVAN. 2.1 — stronger Material 3 Expressive affordances */
+:root{--outline-strong:rgba(23,26,34,.34);--outline-soft:rgba(23,26,34,.18)}
+html[data-theme="dark"]{--outline-strong:rgba(244,244,241,.48);--outline-soft:rgba(244,244,241,.22)}
+@media(prefers-color-scheme:dark){html[data-theme="system"]{--outline-strong:rgba(244,244,241,.48);--outline-soft:rgba(244,244,241,.22)}}
+:where(a,button,[role="button"]):focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:16px}
+.hero-v2 h1,.page-hero h1{font-weight:700;letter-spacing:-.078em}
+.section-heading h2,.inner-section h2,.contact-band h2{font-weight:700}
+.manifesto-line{font-weight:600}
+.project-card-info h3{font-weight:700}
+.main-nav a:not(.nav-contact){padding:10px 14px;border:1.5px solid transparent;border-radius:999px;font-weight:650;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.main-nav a:not(.nav-contact):hover,.main-nav a.active{background:var(--surface);border-color:var(--outline-soft);color:var(--ink)}
+.main-nav .nav-contact{padding:12px 19px;border:1.5px solid var(--ink);font-weight:750;box-shadow:0 4px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.main-nav .nav-contact:hover{box-shadow:0 6px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.button-primary,.button-outline{min-height:54px;padding:9px 10px 9px 22px;gap:20px;border:2px solid var(--blue);font-size:14px;font-weight:800;letter-spacing:-.01em;box-shadow:0 5px 0 color-mix(in srgb,var(--blue) 24%,transparent),0 12px 24px color-mix(in srgb,var(--blue) 18%,transparent)}
+.button-primary span,.button-outline span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.2);font-size:20px;line-height:1;transition:transform .22s,background .22s}
+.button-primary:hover span,.button-outline:hover span{transform:translate(2px,-2px) rotate(8deg);background:rgba(255,255,255,.3)}
+.button-primary:active,.button-outline:active{transform:translateY(2px);box-shadow:0 2px 0 color-mix(in srgb,var(--blue) 24%,transparent)}
+.button-outline{border:2px solid rgba(255,255,255,.82);box-shadow:0 5px 0 rgba(0,0,0,.16);padding-left:22px}
+.text-link{font-size:14px;font-weight:750;border-bottom:2px solid var(--outline-strong);padding:4px 0 7px;gap:13px}
+.text-link span{width:27px;height:27px;display:grid;place-items:center;border:1.5px solid var(--outline-strong);border-radius:50%;font-size:16px;line-height:1;transition:transform .2s,background .2s,border-color .2s}
+.text-link:hover span{transform:translate(2px,-2px);background:color-mix(in srgb,var(--blue) 12%,var(--surface));border-color:var(--blue)}
+.theme-toggle,.menu-toggle{border:1.5px solid var(--outline-strong);box-shadow:0 3px 0 var(--outline-soft);font-weight:700}
+.project-card{border:2px solid transparent;border-radius:36px;padding:0 0 12px;transition:border-color .22s,background .22s,transform .22s,box-shadow .22s}
+.project-card:hover,.project-card:focus-visible{border-color:var(--blue);background:var(--surface);box-shadow:0 12px 30px color-mix(in srgb,var(--blue) 13%,transparent);transform:translateY(-3px)}
+.project-card .project-art,.project-card:first-child .project-art{border-radius:30px;transition:transform .3s,border-radius .3s}
+.project-card:hover .project-art{transform:scale(.985)}
+.art-open{width:48px;height:48px;top:20px;right:20px;border:2px solid rgba(255,255,255,.9);background:rgba(13,18,32,.3);backdrop-filter:blur(12px);font-size:22px;font-weight:700;box-shadow:0 5px 16px rgba(0,0,0,.2)}
+.project-card:hover .art-open{background:var(--blue);border-color:#fff;transform:rotate(45deg) scale(1.06)}
+.project-card-info{padding-left:18px;padding-right:18px}
+.project-card-info h3{font-size:clamp(29px,3.2vw,39px)}
+.project-status{border:1px solid currentColor;font-weight:600}
+.interest-item{border-bottom:1.5px solid var(--outline-soft)}
+.interest-item strong{font-weight:700}
+.interest-item b{width:30px;height:30px;border:1.5px solid var(--outline-strong);border-radius:50%;display:grid;place-items:center;font-weight:700}
+.contact-orb{border:2px solid rgba(255,255,255,.88);box-shadow:0 7px 0 color-mix(in srgb,var(--blue) 28%,transparent),0 18px 35px color-mix(in srgb,var(--blue) 28%,transparent)}
+.contact-orb b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);font-weight:700}
+.archive-entry,.principle-card,.page-project{border:1.5px solid var(--outline-soft)}
+.archive-entry:hover{border:2px solid var(--blue)}
+.page-cta{border:1.5px solid var(--outline-soft)}
+.eyebrow-v2{font-weight:500}
+@media(max-width:680px){
+ .main-nav a:not(.nav-contact){padding:12px 14px;border:1px solid var(--outline-soft)}
+ .hero-v2 h1,.page-hero h1{font-weight:700}
+ .button-primary,.button-outline{min-height:52px;font-size:14px}
+ .project-card{border-radius:30px}
+ .project-card .project-art,.project-card:first-child .project-art{border-radius:25px}
+ .project-card-info{padding-left:14px;padding-right:14px}
+ .art-open{width:44px;height:44px}
+}
