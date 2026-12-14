@@ -356,3 +356,8 @@ html[data-theme="dark"]{
   .button-primary,.button-outline,.main-nav .nav-contact,.contact-orb,.theme-toggle,.menu-toggle,.savan-icon{transition:none!important}
   .button-primary:hover,.button-outline:hover,.main-nav .nav-contact:hover,.contact-orb:hover,.theme-toggle:hover,.menu-toggle:hover{transform:none}
 }
+
+.savan-inline-icon{display:inline-grid;place-items:center;vertical-align:middle;margin-inline:.12em}
+.savan-inline-icon .savan-icon{width:1em;height:1em}
+.footer-links .savan-inline-icon{color:var(--accent);transition:transform .22s,filter .22s}
+.footer-links a:hover .savan-inline-icon{transform:translate(2px,-2px);filter:drop-shadow(0 0 5px var(--accent-glow))}
