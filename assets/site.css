@@ -648,3 +648,84 @@ html[data-theme="dark"] .page-hero h1 em{
 @media(hover:none){
   .hero-ctas .text-link:hover{gap:12px;color:inherit}
 }
+
+
+/* SAVAN. 2.6 — buoyant controls, steady hero status and low-cost motion */
+.status-dot{
+  animation:none!important;
+  transform:none!important;
+  background:var(--accent-bright);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent-bright) 16%,transparent),
+             0 0 12px color-mix(in srgb,var(--accent-bright) 34%,transparent),
+             0 0 24px color-mix(in srgb,var(--accent-bright) 13%,transparent);
+}
+.hero-footnote i{animation:none!important;transform:none!important;box-shadow:0 0 8px color-mix(in srgb,var(--accent-bright) 24%,transparent)}
+
+/* Floating controls use compositor-friendly transforms, not animated blur or filters. */
+.button-primary,.button-outline,.contact-orb,.main-nav .nav-contact,
+.theme-toggle,.menu-toggle,.page-cta a,.page-hero .button-primary,.page-hero .button-outline{
+  animation:savan-2-6-button-float 6.2s ease-in-out infinite!important;
+  will-change:auto!important;
+}
+.theme-toggle,.menu-toggle{
+  animation:savan-2-6-toggle-buoyancy 5.2s ease-in-out infinite!important;
+}
+.button-outline{animation-delay:-1.1s!important}
+.contact-orb{animation-delay:-2s!important}
+.main-nav .nav-contact{animation-delay:-.7s!important}
+@keyframes savan-2-6-button-float{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-2px,0)}
+}
+@keyframes savan-2-6-toggle-buoyancy{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  25%{transform:translate3d(0,-2px,0) rotate(-.35deg)}
+  50%{transform:translate3d(0,-4px,0) rotate(0)}
+  75%{transform:translate3d(0,-2px,0) rotate(.35deg)}
+}
+
+/* A visible emerald light field, strongest on hover/focus, with no perpetual blur animation. */
+.button-primary,.contact-orb,.main-nav .nav-contact{
+  box-shadow:var(--float-shadow),
+    0 0 0 1px color-mix(in srgb,var(--accent-bright) 22%,transparent),
+    0 0 18px color-mix(in srgb,var(--accent-bright) 18%,transparent),
+    0 0 34px color-mix(in srgb,var(--accent-bright) 9%,transparent)!important;
+}
+.button-outline,.theme-toggle,.menu-toggle{
+  box-shadow:var(--float-shadow),
+    0 0 0 1px color-mix(in srgb,var(--accent-bright) 15%,transparent),
+    0 0 16px color-mix(in srgb,var(--accent-bright) 11%,transparent)!important;
+}
+.button-primary:hover,.button-outline:hover,.contact-orb:hover,.main-nav .nav-contact:hover,
+.theme-toggle:hover,.menu-toggle:hover,
+.button-primary:focus-visible,.button-outline:focus-visible,.contact-orb:focus-visible{
+  box-shadow:var(--float-shadow-hover),
+    0 0 0 1px color-mix(in srgb,var(--accent-bright) 38%,transparent),
+    0 0 22px color-mix(in srgb,var(--accent-bright) 27%,transparent),
+    0 0 42px color-mix(in srgb,var(--accent-bright) 16%,transparent)!important;
+}
+.button-primary:active,.button-outline:active,.contact-orb:active,.main-nav .nav-contact:active,
+.theme-toggle:active,.menu-toggle:active,.page-cta a:active{
+  animation-play-state:paused!important;
+  transform:translate3d(0,1px,0) scale(.985)!important;
+}
+@media(hover:hover) and (pointer:fine){
+  .button-primary:hover,.button-outline:hover,.contact-orb:hover,.main-nav .nav-contact:hover,
+  .theme-toggle:hover,.menu-toggle:hover,.page-cta a:hover{animation-play-state:paused!important}
+}
+
+/* Remove costly always-on background/filter animation; retain the static atmosphere. */
+body:before{animation:none!important;will-change:auto!important;background-position:50% 20%,50% 80%}
+.accent-word,.hero-v2 h1 .accent-word,.page-hero h1 .accent-word{
+  animation:none!important;
+  filter:none!important;
+  background-position:50% 50%;
+}
+.hero-art:before{animation:none!important;filter:none!important}
+.art-orbit,.manifesto-shape{will-change:auto!important}
+@media(prefers-reduced-motion:reduce){
+  .status-dot,.hero-footnote i,.button-primary,.button-outline,.contact-orb,.main-nav .nav-contact,
+  .theme-toggle,.menu-toggle,.page-cta a,.page-hero .button-primary,.page-hero .button-outline{
+    animation:none!important;transform:none!important;will-change:auto!important;
+  }
+}
