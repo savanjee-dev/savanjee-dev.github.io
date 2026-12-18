@@ -1470,3 +1470,7 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
 .telegram-channel-arrow{position:relative;z-index:1;margin-left:auto;width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);font-size:21px;font-weight:700}
 @media(max-width:680px){.telegram-channel-card{gap:14px;padding:19px 17px;border-radius:21px}.telegram-channel-icon{width:52px;height:52px;flex-basis:52px;border-radius:17px}.telegram-channel-icon svg{width:29px;height:29px}.telegram-channel-copy em{font-size:11px}.telegram-channel-arrow{width:34px;height:34px;flex-basis:34px}}
 @media(prefers-reduced-motion:reduce){.telegram-channel-card{transition:none}.telegram-channel-card:hover{transform:none}}
+
+
+/* Original SurSargam identity in the project hero */
+.ss-detail-logo{position:relative;z-index:2;display:block;width:38%;height:38%;object-fit:contain;filter:drop-shadow(0 12px 28px rgba(0,0,0,.38));}
