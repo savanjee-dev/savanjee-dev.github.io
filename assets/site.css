@@ -1231,3 +1231,54 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
     box-shadow:0 0 4px color-mix(in srgb,var(--accent-bright) 35%,transparent);
   }
 }
+
+
+/* SurSargam — featured live project identity */
+.project-sursargam .project-art,.page-project:has(.sursargam-art){isolation:isolate}
+.sursargam-art{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#253e4d 0%,#152431 48%,#10151d 100%);color:#f5fbff}
+.sursargam-art:before,.sursargam-art:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+.sursargam-art:before{width:240px;height:240px;left:-75px;top:-105px;background:radial-gradient(circle,#f0a65a55,transparent 68%);animation:ss-drift 9s ease-in-out infinite alternate}
+.sursargam-art:after{width:260px;height:260px;right:-95px;bottom:-130px;background:radial-gradient(circle,#54d7c855,transparent 68%);animation:ss-drift 7s ease-in-out infinite alternate-reverse}
+.sursargam-visual{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:1}
+.ss-vinyl{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#10151b 0 3px,#29323b 4px 5px);box-shadow:0 14px 40px #0008;animation:ss-spin 18s linear infinite}
+.ss-vinyl span{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#ffd18c,#f17b66 55%,#9e70c8);border:5px solid #202a34}
+.ss-wave{height:34px;display:flex;align-items:center;gap:4px}
+.ss-wave i{display:block;width:3px;height:var(--h,18px);border-radius:8px;background:linear-gradient(#ffce8a,#6ce1cb);animation:ss-wave 1.1s ease-in-out infinite alternate}
+.ss-wave i:nth-child(3n){--h:28px;animation-delay:-.6s}.ss-wave i:nth-child(3n+1){--h:13px;animation-delay:-.2s}.ss-wave i:nth-child(3n+2){--h:22px;animation-delay:-.9s}
+.ss-wordmark{font:700 clamp(22px,4vw,34px)/1 "Space Grotesk",sans-serif;letter-spacing:-1.5px}.ss-wordmark span{color:#75dfc6}
+.sursargam-visual small{font:10px "DM Mono",monospace;letter-spacing:3px;color:#b6cbd0}
+.project-sursargam .project-card-info h3 span,.page-project:has(.sursargam-art) h3 span{color:#58cdb6}
+.project-status.status-live{white-space:nowrap}
+@keyframes ss-spin{to{transform:rotate(360deg)}}
+@keyframes ss-wave{from{transform:scaleY(.45);opacity:.65}to{transform:scaleY(1);opacity:1}}
+@keyframes ss-drift{to{transform:translate(24px,18px) scale(1.12)}}
+.sursargam-detail{background:#0d151d;color:#f3f8f7;overflow:hidden}
+.ss-detail-hero{min-height:590px;position:relative;display:grid;align-items:center;padding:clamp(38px,8vw,100px);background:radial-gradient(ellipse at 75% 48%,#1e4850 0%,#13232e 38%,#0d151d 75%)}
+.ss-detail-hero:before,.ss-detail-hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.ss-detail-hero:before{width:430px;height:430px;right:5%;top:5%;background:radial-gradient(circle,#f4a76a22,transparent 68%);animation:ss-drift 10s ease-in-out infinite alternate}
+.ss-detail-copy{position:relative;z-index:2;max-width:620px}
+.ss-detail-copy .eyebrow-v2{color:#8be4d1}
+.ss-detail-copy h1{font:700 clamp(54px,10vw,112px)/.95 "Space Grotesk",sans-serif;letter-spacing:-.075em;margin:28px 0 22px}
+.ss-detail-copy h1 span{color:#78dfc9}
+.ss-detail-copy p{max-width:490px;color:#b8c9cc;font-size:clamp(16px,2vw,19px);line-height:1.7}
+.ss-live{display:inline-flex;align-items:center;gap:9px;border:1px solid #6edfc477;border-radius:30px;padding:9px 14px;color:#a7f1dd;font:11px "DM Mono",monospace;letter-spacing:1.5px}
+.ss-live:before{content:"";width:7px;height:7px;border-radius:50%;background:#6ee2bf;box-shadow:0 0 12px #6ee2bf;animation:ss-live-pulse 1.8s infinite}
+.ss-hero-art{position:absolute;right:8%;top:50%;transform:translateY(-50%);width:min(34vw,390px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#10171f 0 5px,#27343d 6px 7px);box-shadow:0 30px 100px #0009,0 0 80px #65d9c522;animation:ss-spin 32s linear infinite}
+.ss-hero-art:before{content:"";position:absolute;inset:28%;border-radius:50%;background:conic-gradient(#ffd08a,#f28c77,#a982d4,#65d9c5,#ffd08a);box-shadow:0 0 45px #71dfca55}
+.ss-hero-art:after{content:"";position:absolute;inset:43%;border-radius:50%;background:#111c25;border:1px solid #ffffff55}
+.ss-detail-section{padding:clamp(55px,8vw,100px) clamp(24px,8vw,110px);border-top:1px solid #ffffff16}
+.ss-detail-section h2{font:600 clamp(30px,5vw,54px)/1.08 "Space Grotesk",sans-serif;letter-spacing:-.05em;max-width:650px}
+.ss-detail-section p{color:#b5c5c8;line-height:1.8;max-width:720px}
+.ss-feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+.ss-feature{padding:24px;border:1px solid #ffffff1c;border-radius:20px;background:linear-gradient(145deg,#ffffff0d,#ffffff03)}
+.ss-feature b{display:block;color:#8de4d1;font:12px "DM Mono",monospace;margin-bottom:15px}
+.ss-feature h3{font:600 20px "Space Grotesk";margin:0 0 9px}
+.ss-feature p{font-size:14px;margin:0}
+.ss-detail-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.sursargam-detail .site-header,.sursargam-detail .site-footer{background:#0d151d;color:#eaf5f1;border-color:#ffffff18}
+.sursargam-detail .main-nav a{color:#d1dfdc}
+.sursargam-detail .wordmark{color:#f3f8f7}
+.sursargam-detail .footer-note{color:#9aadae}
+@keyframes ss-live-pulse{50%{opacity:.45;box-shadow:0 0 3px #6ee2bf}}
+@media(max-width:760px){.ss-hero-art{position:relative;right:auto;top:auto;transform:none;width:min(66vw,280px);margin:45px auto 0}.ss-detail-hero{display:block;min-height:auto}.ss-feature-grid{grid-template-columns:1fr}.ss-detail-copy h1{font-size:clamp(54px,16vw,86px)}}
+@media(prefers-reduced-motion:reduce){.ss-vinyl,.ss-wave i,.sursargam-art:before,.sursargam-art:after,.ss-detail-hero:before,.ss-hero-art,.ss-live:before{animation:none!important}}
