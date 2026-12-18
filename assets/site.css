@@ -1474,24 +1474,3 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
 
 /* Original SurSargam identity in the project hero */
 .ss-detail-logo{position:relative;z-index:2;display:block;width:38%;height:38%;object-fit:contain;filter:drop-shadow(0 12px 28px rgba(0,0,0,.38));}
-
-
-/* Homepage refinements: keep Drishyam's featured size while SurSargam leads the grid. */
-.project-card.project-sursargam:first-child{grid-column:auto}
-.project-card.project-sursargam:first-child .project-art{height:300px}
-.project-card.project-drishyam{grid-column:span 2}
-.project-card.project-drishyam .project-art{height:430px}
-
-/* Independent Creator status — deep green, slow breathing pulse. */
-.hero-v2 .eyebrow-v2 .status-dot{
-  background:#14532d;
-  box-shadow:0 0 0 4px rgba(20,83,45,.14),0 0 9px rgba(20,83,45,.16);
-  animation:creator-status-breathe 2.4s ease-in-out infinite;
-}
-@keyframes creator-status-breathe{
-  0%,100%{transform:scale(1);box-shadow:0 0 0 4px rgba(20,83,45,.13),0 0 5px rgba(20,83,45,.12)}
-  50%{transform:scale(1.18);box-shadow:0 0 0 7px rgba(20,83,45,.08),0 0 13px rgba(20,83,45,.28)}
-}
-@media(prefers-reduced-motion:reduce){
-  .hero-v2 .eyebrow-v2 .status-dot{animation:none;transform:none}
-}
