@@ -1366,3 +1366,46 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
     background-position: 50% 50%;
   }
 }
+
+
+/* Crisp travelling wave on the homepage hero phrase — no blur or gradient wash. */
+.hero-v2 h1 .accent-word {
+  color: var(--accent) !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+  filter: none !important;
+  animation: none !important;
+  white-space: nowrap;
+}
+.hero-v2 h1 .accent-word .wave-letter {
+  display: inline-block;
+  color: inherit;
+  -webkit-text-fill-color: currentColor !important;
+  animation: savan-crisp-letter-wave 1.85s ease-in-out infinite;
+  will-change: transform;
+}
+.hero-v2 h1 .accent-word .wave-space {
+  width: .22em;
+  animation: none;
+}
+.hero-v2 h1 .accent-word .wave-letter:nth-child(1) { animation-delay: 0s; }
+.hero-v2 h1 .accent-word .wave-letter:nth-child(2) { animation-delay: .09s; }
+.hero-v2 h1 .accent-word .wave-letter:nth-child(4) { animation-delay: .18s; }
+.hero-v2 h1 .accent-word .wave-letter:nth-child(5) { animation-delay: .27s; }
+.hero-v2 h1 .accent-word .wave-letter:nth-child(6) { animation-delay: .36s; }
+.hero-v2 h1 .accent-word .wave-letter:nth-child(7) { animation-delay: .45s; }
+.hero-v2 h1 .accent-word .wave-letter:nth-child(8) { animation-delay: .54s; }
+.hero-v2 h1 .accent-word .wave-letter:nth-child(9) { animation-delay: .63s; }
+.hero-v2 h1 .accent-word .wave-letter:nth-child(10) { animation-delay: .72s; }
+@keyframes savan-crisp-letter-wave {
+  0%, 100% { transform: translateY(0); }
+  22% { transform: translateY(-4px); }
+  48% { transform: translateY(0); }
+  72% { transform: translateY(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-v2 h1 .accent-word .wave-letter { animation: none !important; transform: none !important; }
+}
