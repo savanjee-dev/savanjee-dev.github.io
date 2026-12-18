@@ -1282,3 +1282,21 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
 @keyframes ss-live-pulse{50%{opacity:.45;box-shadow:0 0 3px #6ee2bf}}
 @media(max-width:760px){.ss-hero-art{position:relative;right:auto;top:auto;transform:none;width:min(66vw,280px);margin:45px auto 0}.ss-detail-hero{display:block;min-height:auto}.ss-feature-grid{grid-template-columns:1fr}.ss-detail-copy h1{font-size:clamp(54px,16vw,86px)}}
 @media(prefers-reduced-motion:reduce){.ss-vinyl,.ss-wave i,.sursargam-art:before,.sursargam-art:after,.ss-detail-hero:before,.ss-hero-art,.ss-live:before{animation:none!important}}
+
+
+/* SAVAN. — animated colour treatment for every split-colour headline phrase. */
+.ss-detail-copy h1 span{
+  display:inline-block;
+  color:transparent!important;
+  background-image:linear-gradient(105deg,#78dfc9 0%,#b0f3dc 34%,#54cdb9 58%,#9aead9 76%,#78dfc9 100%);
+  background-size:220% 100%;
+  background-position:0% 50%;
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:savan-highlight-flow 7.5s ease-in-out infinite,savan-highlight-drift 5.8s ease-in-out infinite;
+  will-change:background-position,transform;
+}
+@media(prefers-reduced-motion:reduce){
+  .ss-detail-copy h1 span{animation:none!important;transform:none!important;background-position:50% 50%!important;will-change:auto}
+}
