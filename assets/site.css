@@ -1384,7 +1384,7 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
   display: inline-block;
   color: inherit;
   -webkit-text-fill-color: currentColor !important;
-  animation: savan-crisp-letter-wave 1.85s ease-in-out infinite;
+  animation: savan-crisp-letter-wave 2.8s ease-in-out infinite;
   will-change: transform;
 }
 .hero-v2 h1 .accent-word .wave-space {
