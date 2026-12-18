@@ -1409,3 +1409,42 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
 @media (prefers-reduced-motion: reduce) {
   .hero-v2 h1 .accent-word .wave-letter { animation: none !important; transform: none !important; }
 }
+
+
+/* Apply the same slow, crisp travelling wave to the complete homepage hero headline. */
+.hero-v2 h1 .wave-group {
+  display: inline-block;
+  white-space: nowrap;
+}
+.hero-v2 h1 .wave-letter {
+  display: inline-block;
+  color: inherit;
+  -webkit-text-fill-color: currentColor !important;
+  animation: savan-crisp-letter-wave 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+.hero-v2 h1 .wave-space {
+  width: .22em;
+  animation: none !important;
+}
+.hero-v2 h1 .wave-group .wave-letter:nth-child(1),
+.hero-v2 h1 .accent-word .wave-letter:nth-child(1) { animation-delay: 0s; }
+.hero-v2 h1 .wave-group .wave-letter:nth-child(2),
+.hero-v2 h1 .accent-word .wave-letter:nth-child(2) { animation-delay: .09s; }
+.hero-v2 h1 .wave-group .wave-letter:nth-child(3),
+.hero-v2 h1 .accent-word .wave-letter:nth-child(4) { animation-delay: .18s; }
+.hero-v2 h1 .wave-group .wave-letter:nth-child(4),
+.hero-v2 h1 .accent-word .wave-letter:nth-child(5) { animation-delay: .27s; }
+.hero-v2 h1 .wave-group .wave-letter:nth-child(5),
+.hero-v2 h1 .accent-word .wave-letter:nth-child(6) { animation-delay: .36s; }
+.hero-v2 h1 .wave-group .wave-letter:nth-child(6),
+.hero-v2 h1 .accent-word .wave-letter:nth-child(7) { animation-delay: .45s; }
+.hero-v2 h1 .wave-group .wave-letter:nth-child(7),
+.hero-v2 h1 .accent-word .wave-letter:nth-child(8) { animation-delay: .54s; }
+.hero-v2 h1 .wave-group .wave-letter:nth-child(8),
+.hero-v2 h1 .accent-word .wave-letter:nth-child(9) { animation-delay: .63s; }
+.hero-v2 h1 .wave-group .wave-letter:nth-child(9),
+.hero-v2 h1 .accent-word .wave-letter:nth-child(10) { animation-delay: .72s; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-v2 h1 .wave-letter { animation: none !important; transform: none !important; }
+}
