@@ -1252,7 +1252,7 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
 @keyframes ss-spin{to{transform:rotate(360deg)}}
 @keyframes ss-wave{from{transform:scaleY(.45);opacity:.65}to{transform:scaleY(1);opacity:1}}
 @keyframes ss-drift{to{transform:translate(24px,18px) scale(1.12)}}
-.sursargam-detail{background:#0d151d;color:#f3f8f7;overflow:hidden}
+.sursargam-detail{background:#0d151d;color:#f3f8f7;overflow-x:clip}
 .ss-detail-hero{min-height:590px;position:relative;display:grid;align-items:center;padding:clamp(38px,8vw,100px);background:radial-gradient(ellipse at 75% 48%,#1e4850 0%,#13232e 38%,#0d151d 75%)}
 .ss-detail-hero:before,.ss-detail-hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
 .ss-detail-hero:before{width:430px;height:430px;right:5%;top:5%;background:radial-gradient(circle,#f4a76a22,transparent 68%);animation:ss-drift 10s ease-in-out infinite alternate}
