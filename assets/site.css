@@ -1300,3 +1300,69 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
 @media(prefers-reduced-motion:reduce){
   .ss-detail-copy h1 span{animation:none!important;transform:none!important;background-position:50% 50%!important;will-change:auto}
 }
+
+
+/* Visible flowing colour treatment for split-colour headline phrases */
+.accent-word,
+.page-hero h1 em,
+.manifesto-line span,
+.contact-band h2 span {
+  display: inline-block;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(
+    105deg,
+    #087c55 0%,
+    #16a36d 18%,
+    #8eea9c 34%,
+    #d0ff9b 43%,
+    #0b9a66 56%,
+    #54d68a 72%,
+    #087c55 100%
+  );
+  background-size: 260% 100%;
+  background-position: 0% 50%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  text-shadow: 0 0 22px rgba(22, 199, 132, .16);
+  animation: savan-highlight-flow 3.2s linear infinite;
+}
+.ss-detail-copy h1 span {
+  display: inline-block;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(105deg,#087c78 0%,#22c7b4 24%,#a0fff0 42%,#19a99c 58%,#087c78 100%);
+  background-size: 260% 100%;
+  background-position: 0% 50%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  text-shadow: 0 0 22px rgba(34,199,180,.2);
+  animation: savan-highlight-flow 3.2s linear infinite;
+}
+.hub-hero h1 span {
+  display: inline-block;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(105deg,#a86b13 0%,#e3a52d 22%,#fff0a0 42%,#d18a19 60%,#a86b13 100%);
+  background-size: 260% 100%;
+  background-position: 0% 50%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  text-shadow: 0 0 22px rgba(227,165,45,.2);
+  animation: savan-highlight-flow 3.2s linear infinite;
+}
+@keyframes savan-highlight-flow {
+  from { background-position: 0% 50%; }
+  to { background-position: 260% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .accent-word,
+  .page-hero h1 em,
+  .manifesto-line span,
+  .contact-band h2 span,
+  .ss-detail-copy h1 span,
+  .hub-hero h1 span {
+    animation: none !important;
+    background-position: 50% 50%;
+  }
+}
