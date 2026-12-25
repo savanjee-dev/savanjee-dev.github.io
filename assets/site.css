@@ -1479,11 +1479,11 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
 /* SurSargam direct-website links — use the portfolio's established pill button and arrow character. */
 .main-nav .nav-sursargam{padding:10px 14px;gap:11px;font-size:12px;line-height:1.2;white-space:nowrap;color:#fff}
 .main-nav .nav-sursargam:hover{color:#fff;transform:translateY(-2px)}
-.main-nav .nav-sursargam span{font-size:18px;line-height:1;font-weight:600}
+.main-nav .nav-sursargam span{font-size:18px;line-height:1;font-weight:700}
 .project-card-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:14px}
 .project-card-actions .text-link{font-size:12px}
 .project-website-button{padding:10px 15px;gap:12px;font-size:11px;line-height:1.2;white-space:nowrap}
-.project-website-button span{font-size:18px;line-height:1;font-weight:600}
+.project-website-button span{font-size:18px;line-height:1;font-weight:700}
 .project-sursargam .project-card-info h3 a{color:inherit}
 .project-sursargam .project-card-info h3 a:hover{color:var(--blue)}
 @media(max-width:680px){.main-nav .nav-sursargam{justify-content:center;margin-top:4px;padding:12px 14px}.project-card-actions{gap:12px}.project-website-button{padding:10px 13px}}
