@@ -1487,3 +1487,73 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
 .project-sursargam .project-card-info h3 a{color:inherit}
 .project-sursargam .project-card-info h3 a:hover{color:var(--blue)}
 @media(max-width:680px){.main-nav .nav-sursargam{justify-content:center;margin-top:4px;padding:12px 14px}.project-card-actions{gap:12px}.project-website-button{padding:10px 13px}}
+
+
+/* SurSargam artwork — circular crop and contextual blending across SAVAN. portfolio. */
+.sursargam-art{
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(94,210,190,.22),transparent 31%),
+    radial-gradient(ellipse at 26% 25%,rgba(236,164,105,.16),transparent 38%),
+    radial-gradient(ellipse at 78% 76%,rgba(112,139,220,.16),transparent 40%),
+    linear-gradient(135deg,#172c35 0%,#14232e 48%,#171d2b 100%);
+}
+.sursargam-art:before{
+  width:310px;height:310px;left:-105px;top:-150px;
+  background:radial-gradient(circle,rgba(240,166,90,.25),transparent 70%);
+  filter:blur(8px);opacity:.8;
+}
+.sursargam-art:after{
+  width:340px;height:340px;right:-120px;bottom:-175px;
+  background:radial-gradient(circle,rgba(84,215,200,.24),transparent 70%);
+  filter:blur(10px);opacity:.85;
+}
+.sursargam-visual{
+  z-index:1;
+  display:flex;align-items:center;justify-content:center;
+  isolation:isolate;
+}
+.sursargam-visual:before{
+  content:"";position:absolute;z-index:-1;
+  width:clamp(190px,28vw,290px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(91,210,190,.18) 0%,rgba(91,210,190,.07) 48%,transparent 72%);
+  filter:blur(7px);pointer-events:none;
+}
+.ss-logo-image{
+  width:clamp(148px,20vw,198px);
+  height:auto;aspect-ratio:1;
+  object-fit:cover;
+  border-radius:50%;
+  background:#10151b;
+  box-shadow:0 0 0 1px rgba(255,255,255,.16),0 14px 38px rgba(0,0,0,.38),0 0 38px rgba(91,210,190,.13);
+  filter:none;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease;
+}
+.project-sursargam:hover .ss-logo-image{
+  transform:translateY(-5px) scale(1.035);
+  box-shadow:0 0 0 1px rgba(255,255,255,.22),0 20px 46px rgba(0,0,0,.4),0 0 48px rgba(91,210,190,.2);
+}
+.ss-hero-art{
+  background:
+    radial-gradient(circle at 38% 34%,rgba(245,177,117,.22),transparent 43%),
+    radial-gradient(circle at 68% 70%,rgba(92,220,194,.2),transparent 48%),
+    linear-gradient(145deg,#1b303b,#101923 72%);
+  box-shadow:0 30px 100px rgba(0,0,0,.42),0 0 72px rgba(101,217,197,.13),inset 0 0 0 1px rgba(255,255,255,.1);
+  animation:none;
+}
+.ss-hero-art:before,.ss-hero-art:after{content:none!important;display:none!important}
+.ss-detail-logo{
+  width:68%;height:68%;
+  border-radius:50%;
+  object-fit:cover;
+  background:#10151b;
+  box-shadow:0 0 0 1px rgba(255,255,255,.18),0 16px 40px rgba(0,0,0,.42),0 0 42px rgba(101,217,197,.16);
+  filter:none;
+}
+@media(max-width:760px){
+  .ss-hero-art{width:min(66vw,280px);aspect-ratio:1}
+  .ss-detail-logo{width:68%;height:68%}
+}
+@media(prefers-reduced-motion:reduce){
+  .ss-logo-image,.ss-hero-art{animation:none!important;transition:none!important}
+}
