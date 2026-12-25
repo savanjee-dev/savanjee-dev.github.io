@@ -1557,3 +1557,9 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
 @media(prefers-reduced-motion:reduce){
   .ss-logo-image,.ss-hero-art{animation:none!important;transition:none!important}
 }
+
+
+/* Explicitly pin the featured SurSargam card first in the homepage grid. */
+.project-grid > .project-sursargam{order:-1}
+.project-grid > .project-sursargam .project-art{height:430px}
+@media(max-width:680px){.project-grid > .project-sursargam .project-art{height:300px}}
