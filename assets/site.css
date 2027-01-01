@@ -1729,6 +1729,9 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
 @keyframes universe-star-glow{0%,100%{opacity:.55}50%{opacity:1}}
 
 /* Reveal orchestration: animations run only while a project scene is on-screen. */
+.project-card:not(.art-in-view) .galaxy-core,.project-card:not(.art-in-view) .music-disc,.project-card:not(.art-in-view) .universe-poster,.project-card:not(.art-in-view) .ss-logo-image{animation-play-state:paused}
+.project-card.art-in-view .galaxy-core,.project-card.art-in-view .music-disc,.project-card.art-in-view .universe-poster,.project-card.art-in-view .ss-logo-image{animation-play-state:running}
+
 .project-card:not(.art-in-view) .galaxy-ring,.project-card:not(.art-in-view) .galaxy-particle,.project-card:not(.art-in-view) .drishyam-photo-back,.project-card:not(.art-in-view) .universe-particle,.project-card:not(.art-in-view) .universe-star,.project-card:not(.art-in-view) .universe-poster:after,.project-card:not(.art-in-view) .sangeet-art:before,.project-card:not(.art-in-view) .sangeet-art:after{animation-play-state:paused}
 .project-card.art-in-view .galaxy-ring,.project-card.art-in-view .galaxy-particle,.project-card.art-in-view .drishyam-photo-back,.project-card.art-in-view .universe-particle,.project-card.art-in-view .universe-star,.project-card.art-in-view .universe-poster:after,.project-card.art-in-view .sangeet-art:before,.project-card.art-in-view .sangeet-art:after{animation-play-state:running}
 @media(hover:hover) and (pointer:fine){
