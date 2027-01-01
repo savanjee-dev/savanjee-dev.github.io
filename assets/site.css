@@ -1892,3 +1892,420 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
  .project-sursargam .sursargam-art:before,.project-sursargam .sursargam-art:after,.ss-cassette-stage,.ss-reel,.ss-tape-wave i,.ss-splash-equalizer i,.drishyam-art:before,.drishyam-frame,.drishyam-photo-back,.drishyam-frame:after,.brahmand-art:before,.galaxy-ring,.galaxy-core,.galaxy-particle,.music-disc,.music-disc:before,.sangeet-art:before,.sangeet-art:after,.universe-art:before,.universe-poster,.universe-poster:after,.universe-star,.universe-particle{animation:none!important;transition:none!important}
  .project-card .project-art{transform:none!important}
 }
+
+
+/* HOMEPAGE ARTWORK REFINEMENT — true in-art motion and real project imagery. */
+
+/* SurSargam: keep the official splash composition. Animate the existing cassette
+   waveform and reel positions in-place; no extra bars or rings floating over it. */
+.project-sursargam .sursargam-art{
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(255,183,111,.22),transparent 43%),
+    radial-gradient(ellipse at 50% 100%,rgba(101,48,25,.3),transparent 55%),
+    linear-gradient(145deg,#180e0a 0%,#32180f 46%,#160e0b 100%);
+}
+.project-sursargam .ss-splash-scene{
+  padding:24px 20px 20px;
+  gap:0;
+  background:
+    radial-gradient(ellipse at 50% 45%,rgba(255,191,124,.12),transparent 48%),
+    linear-gradient(180deg,rgba(12,7,5,.12),rgba(12,7,5,.32));
+}
+.ss-cassette-stage{
+  width:100%;
+  display:grid;
+  place-items:center;
+  animation:ss-splash-cassette 5.2s ease-in-out infinite;
+}
+.ss-cassette-art{
+  position:relative;
+  width:clamp(250px,38vw,360px);
+  max-width:100%;
+  aspect-ratio:16/9;
+  isolation:isolate;
+}
+.ss-cassette-art .ss-logo-image{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  aspect-ratio:16/9;
+  object-fit:contain;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:0 24px 46px rgba(0,0,0,.4),0 0 36px rgba(255,188,116,.13);
+  filter:none;
+  animation:none;
+}
+.ss-wave-overlay{
+  position:absolute;
+  z-index:4;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  pointer-events:none;
+}
+.ss-wave-cover{fill:none;stroke:#7b290b;stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
+.ss-wave-base{fill:none;stroke:#f58b12;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.ss-wave-highlight{
+  fill:none;
+  stroke:#ffd16d;
+  stroke-width:4;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-dasharray:88 912;
+  stroke-dashoffset:1000;
+  filter:drop-shadow(0 0 5px rgba(255,184,74,.9));
+  animation:ss-wave-travel 2.25s linear infinite;
+}
+@keyframes ss-wave-travel{to{stroke-dashoffset:0}}
+.ss-reel-motion{
+  position:absolute;
+  z-index:3;
+  width:14.7%;
+  aspect-ratio:1;
+  top:75.2%;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  background:conic-gradient(
+    from 0deg,
+    #76270b 0deg 30deg,
+    #9b3b0d 30deg 42deg,
+    #76270b 42deg 120deg,
+    #9b3b0d 120deg 132deg,
+    #76270b 132deg 210deg,
+    #9b3b0d 210deg 222deg,
+    #76270b 222deg 300deg,
+    #9b3b0d 300deg 312deg,
+    #76270b 312deg 360deg
+  );
+  box-shadow:inset 0 0 0 1px rgba(63,20,7,.25);
+  animation:ss-reel-spin 2.8s linear infinite;
+}
+.ss-reel-motion:after{
+  content:"";
+  position:absolute;
+  width:18%;
+  aspect-ratio:1;
+  left:50%;
+  top:50%;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:#f3c18c;
+  box-shadow:0 0 4px rgba(255,221,173,.55);
+}
+.ss-reel-motion-left{left:27.9%}
+.ss-reel-motion-right{left:72.5%}
+@keyframes ss-reel-spin{to{rotate:360deg}}
+.project-card:not(.art-in-view) .ss-reel-motion,
+.project-card:not(.art-in-view) .ss-wave-highlight,
+.project-card:not(.art-in-view) .ss-splash-equalizer i{animation-play-state:paused}
+.project-card.art-in-view .ss-reel-motion,
+.project-card.art-in-view .ss-wave-highlight,
+.project-card.art-in-view .ss-splash-equalizer i{animation-play-state:running}
+.project-sursargam .ss-splash-equalizer{
+  width:min(100%,245px);
+  height:30px;
+  margin:7px auto 9px;
+  gap:4px;
+  filter:drop-shadow(0 0 7px rgba(245,165,83,.24));
+}
+.project-sursargam .ss-splash-equalizer i{
+  width:3px;
+  background:linear-gradient(180deg,#ffe4b6,#f2a45c 60%,#c66c37);
+}
+.project-sursargam .ss-splash-copy strong{color:#fff0dc}
+.project-sursargam .ss-splash-copy small{color:rgba(255,231,202,.8)}
+.project-sursargam .ss-splash-footnote{color:rgba(255,220,184,.58)}
+@media(hover:hover) and (pointer:fine){
+  .project-sursargam:hover .ss-cassette-stage{animation-duration:3.4s}
+  .project-sursargam:hover .ss-reel-motion{animation-duration:1.55s}
+  .project-sursargam:hover .ss-wave-highlight{animation-duration:1.3s}
+  .project-sursargam:hover .ss-splash-equalizer i{animation-duration:.42s}
+}
+@media(max-width:680px){
+  .ss-cassette-art{width:min(86vw,330px)}
+  .project-sursargam .ss-splash-scene{padding:22px 12px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ss-cassette-stage,.ss-reel-motion,.ss-wave-highlight,.project-sursargam .ss-splash-equalizer i{animation:none!important}
+  .ss-wave-highlight{stroke-dasharray:none;stroke-dashoffset:0;opacity:.9}
+}
+
+/* Drishyam: show the actual app's photography feed and image-viewer screens. */
+.drishyam-art{
+  background:
+    radial-gradient(ellipse at 50% 45%,rgba(177,194,151,.34),transparent 48%),
+    linear-gradient(145deg,#17251e,#344b37 52%,#111a16);
+}
+.drishyam-device-scene{
+  position:relative;
+  width:100%;
+  height:100%;
+  display:grid;
+  place-items:center;
+  perspective:1100px;
+  isolation:isolate;
+}
+.drishyam-frame,.drishyam-shot{
+  position:absolute;
+  height:78%;
+  aspect-ratio:230/500;
+  overflow:hidden;
+  border-radius:20px;
+  background:#080b09;
+  border:4px solid rgba(238,241,222,.78);
+  box-shadow:0 25px 42px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.16);
+}
+.drishyam-frame{
+  z-index:3;
+  transform:translateZ(32px) rotateY(-5deg) rotateZ(-1.5deg);
+  animation:drishyam-phone-float 6.2s ease-in-out infinite;
+}
+.drishyam-frame img,.drishyam-shot{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:top center;
+}
+.drishyam-shot{z-index:1;opacity:.94}
+.drishyam-shot-left{
+  transform:translateX(-82%) rotateY(13deg) rotateZ(-12deg) scale(.9);
+  animation:drishyam-shot-left 8s ease-in-out infinite;
+}
+.drishyam-shot-right{
+  transform:translateX(82%) rotateY(-13deg) rotateZ(12deg) scale(.9);
+  animation:drishyam-shot-right 8.8s ease-in-out infinite;
+}
+.drishyam-camera-glint{
+  position:absolute;
+  z-index:4;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(112deg,transparent 30%,rgba(255,255,255,.25) 48%,transparent 57%);
+  transform:translateX(-130%);
+  animation:drishyam-focus-sweep 5.8s ease-in-out infinite;
+}
+@keyframes drishyam-phone-float{0%,100%{transform:translateY(4px) translateZ(32px) rotateY(-5deg) rotateZ(-1.5deg)}50%{transform:translateY(-9px) translateZ(32px) rotateY(4deg) rotateZ(1deg)}}
+@keyframes drishyam-shot-left{0%,100%{transform:translateX(-82%) rotateY(13deg) rotateZ(-12deg) scale(.9)}50%{transform:translateX(-88%) translateY(-7px) rotateY(17deg) rotateZ(-15deg) scale(.92)}}
+@keyframes drishyam-shot-right{0%,100%{transform:translateX(82%) rotateY(-13deg) rotateZ(12deg) scale(.9)}50%{transform:translateX(88%) translateY(8px) rotateY(-17deg) rotateZ(15deg) scale(.92)}}
+@keyframes drishyam-focus-sweep{0%,20%{transform:translateX(-130%);opacity:0}36%,58%{opacity:.8}76%,100%{transform:translateX(130%);opacity:0}}
+
+/* Brahmand: a real NASA Blue Marble Earth with a thin atmospheric rim. */
+.brahmand-art{
+  background:radial-gradient(ellipse at 50% 48%,#1a3557 0%,#101c32 58%,#080f1d 100%);
+}
+.galaxy-core{
+  position:relative;
+  width:clamp(118px,15vw,174px);
+  height:auto;
+  aspect-ratio:1;
+  overflow:hidden;
+  border-radius:50%;
+  background:#071323;
+  box-shadow:0 0 0 1px rgba(190,220,255,.4),0 0 22px rgba(112,171,255,.45),0 0 75px rgba(74,131,230,.4),inset -18px -10px 28px rgba(0,0,0,.52);
+  animation:earth-turn 28s linear infinite;
+  transform-style:preserve-3d;
+}
+.galaxy-core img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+  filter:saturate(1.08) contrast(1.04);
+}
+.galaxy-core:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:linear-gradient(110deg,rgba(255,255,255,.22),transparent 32%,rgba(0,0,0,.48) 88%);
+  box-shadow:inset 0 0 18px rgba(122,181,255,.22);
+  pointer-events:none;
+}
+@keyframes earth-turn{0%{transform:rotateY(-12deg) rotateZ(-1deg)}50%{transform:rotateY(12deg) rotateZ(1deg)}100%{transform:rotateY(-12deg) rotateZ(-1deg)}}
+.galaxy-label{letter-spacing:.14em;color:rgba(222,235,255,.76)}
+
+/* Sangeet: a physical turntable deck, grooved record and tonearm. */
+.sangeet-art{
+  background:
+    radial-gradient(ellipse at 50% 45%,rgba(78,140,151,.3),transparent 55%),
+    linear-gradient(145deg,#0b1b21,#142d35 52%,#071319);
+}
+.turntable-deck{
+  position:relative;
+  width:min(76%,390px);
+  aspect-ratio:1.52;
+  display:grid;
+  place-items:center;
+  border-radius:20px;
+  background:linear-gradient(145deg,#273b40,#101c21 58%,#081014);
+  border:1px solid rgba(210,238,229,.23);
+  box-shadow:0 25px 46px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.13),inset 0 -8px 18px rgba(0,0,0,.35);
+  transform:rotate(-4deg);
+  animation:turntable-float 7s ease-in-out infinite;
+}
+.turntable-deck:before{
+  content:"";
+  position:absolute;
+  inset:7px;
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:15px;
+  pointer-events:none;
+}
+.music-disc{
+  position:absolute;
+  left:13%;
+  top:50%;
+  width:66%;
+  aspect-ratio:1;
+  transform:translateY(-50%);
+  border-radius:50%;
+  background:
+    radial-gradient(circle at center,#d8b77b 0 3.5%,#20282a 3.8% 9%,transparent 9.5%),
+    repeating-radial-gradient(circle,#111719 0 2px,#263238 2.5px 4px,#101719 4.5px 6px);
+  border:1px solid rgba(220,237,229,.23);
+  box-shadow:0 0 0 5px rgba(0,0,0,.18),0 12px 20px rgba(0,0,0,.35),inset 0 0 24px rgba(0,0,0,.6);
+  animation:spin 13s linear infinite;
+}
+.music-disc span{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:27%;
+  aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(circle,#e7c98e 0 12%,#a65e36 14% 58%,#e2bd7b 60% 63%,#693a2b 65%);
+  box-shadow:0 0 10px rgba(225,178,112,.2);
+}
+.tonearm{
+  position:absolute;
+  z-index:3;
+  right:11%;
+  top:17%;
+  width:32%;
+  height:65%;
+  transform:rotate(9deg);
+  transform-origin:82% 12%;
+}
+.tonearm:before{
+  content:"";
+  position:absolute;
+  right:17%;
+  top:4%;
+  width:9px;
+  height:72%;
+  border-radius:9px;
+  background:linear-gradient(90deg,#6f8588,#d7e1d9 45%,#718286);
+  box-shadow:0 2px 5px rgba(0,0,0,.55);
+  transform:rotate(-18deg);
+}
+.tonearm:after{
+  content:"";
+  position:absolute;
+  right:9%;
+  top:0;
+  width:24px;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#e0e8df,#52636a 58%,#11191d 70%);
+  box-shadow:0 2px 6px rgba(0,0,0,.55);
+}
+.tonearm i{
+  position:absolute;
+  right:9%;
+  top:66%;
+  width:18px;
+  height:27px;
+  border-radius:4px 4px 7px 7px;
+  background:linear-gradient(90deg,#b5c2bb,#44545a);
+  transform:rotate(-18deg);
+}
+.turntable-speed{
+  position:absolute;
+  left:12%;
+  bottom:7%;
+  font:8px var(--mono);
+  letter-spacing:.16em;
+  color:rgba(221,237,230,.48);
+}
+@keyframes turntable-float{0%,100%{transform:translateY(2px) rotate(-4deg)}50%{transform:translateY(-7px) rotate(-2.5deg)}}
+.sangeet-art .sound-bars{z-index:4;bottom:17%;left:13%;opacity:.78}
+.sangeet-art .music-label{bottom:24px}
+
+/* Universe: actual movie artwork from the project's own film catalogue. */
+.universe-art{
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(96,117,159,.34),transparent 52%),
+    linear-gradient(145deg,#10182a,#202c49 54%,#0c1425);
+}
+.universe-poster-stack{
+  position:relative;
+  width:260px;
+  height:270px;
+  display:grid;
+  place-items:center;
+  perspective:1000px;
+}
+.universe-poster{
+  position:absolute;
+  display:block;
+  width:clamp(105px,12vw,142px);
+  height:clamp(158px,18vw,205px);
+  object-fit:cover;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 24px 42px rgba(0,0,0,.48);
+  transform-origin:50% 85%;
+  transition:transform .7s cubic-bezier(.2,.75,.25,1),filter .7s ease;
+  animation:universe-poster-float 7s ease-in-out infinite;
+}
+.poster-12th-fail{z-index:1;transform:translateX(-66px) rotate(-13deg) scale(.88);animation-delay:-2.4s}
+.poster-dune{z-index:2;transform:translateY(-9px) rotate(0deg);animation-delay:-4.2s}
+.poster-kalki{z-index:3;transform:translateX(66px) rotate(13deg) scale(.9);animation-delay:-.8s}
+@keyframes universe-poster-float{0%,100%{translate:0 3px}50%{translate:0 -8px}}
+.universe-poster-caption{
+  position:absolute;
+  z-index:4;
+  left:50%;
+  bottom:2px;
+  width:max-content;
+  max-width:100%;
+  transform:translateX(-50%);
+  font:8px var(--mono);
+  letter-spacing:.13em;
+  color:rgba(245,239,222,.78);
+  text-shadow:0 2px 8px rgba(0,0,0,.7);
+}
+.project-card:not(.art-in-view) .universe-poster{animation-play-state:paused}
+.project-card.art-in-view .universe-poster{animation-play-state:running}
+@media(hover:hover) and (pointer:fine){
+  .project-universe:hover .poster-12th-fail{transform:translateX(-91px) rotate(-20deg) scale(.92)}
+  .project-universe:hover .poster-dune{transform:translateY(-18px) scale(1.04)}
+  .project-universe:hover .poster-kalki{transform:translateX(91px) rotate(20deg) scale(.94)}
+  .project-drishyam:hover .drishyam-frame{filter:brightness(1.08) drop-shadow(0 26px 24px rgba(0,0,0,.38))}
+  .project-sangeet:hover .turntable-deck{transform:translateY(-5px) rotate(-2deg) scale(1.035)}
+}
+@media(max-width:900px){
+  .universe-poster-stack{transform:scale(.88)}
+  .turntable-deck{width:80%}
+  .drishyam-frame,.drishyam-shot{height:74%}
+}
+@media(max-width:680px){
+  .universe-poster-stack{transform:scale(.86)}
+  .universe-poster{width:105px;height:158px}
+  .turntable-deck{width:80%}
+  .drishyam-frame,.drishyam-shot{height:74%}
+}
+@media(prefers-reduced-motion:reduce){
+  .drishyam-frame,.drishyam-shot,.drishyam-camera-glint,.galaxy-core,.turntable-deck,.music-disc,.universe-poster{animation:none!important;transition:none!important}
+}
