@@ -1763,3 +1763,132 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
  .project-card .project-art .ss-tape-wave i{transform:none;opacity:.85}
  .project-card .project-art .art-open{transform:none!important}
 }
+
+
+/* 4.0 — project artwork rebuild: expressive, distinct and splash-led. */
+.project-card .project-art{isolation:isolate;transform-style:preserve-3d;perspective:1100px}
+.project-card .project-art:after{pointer-events:none}
+.project-card:hover .project-art{filter:saturate(1.12)}
+.project-card .art-index,.project-card .art-open{z-index:8}
+
+/* SurSargam now follows the actual app splash language: warm amber, cassette hero,
+   flowing tape, 25-bar equalizer and the original splash title treatment. */
+.project-sursargam .project-art.sursargam-art{
+ background:
+  radial-gradient(ellipse at 50% 42%,rgba(255,207,145,.42),transparent 34%),
+  radial-gradient(ellipse at 18% 12%,rgba(255,174,89,.25),transparent 42%),
+  radial-gradient(ellipse at 82% 88%,rgba(178,104,55,.28),transparent 43%),
+  linear-gradient(145deg,#241b16 0%,#49301f 38%,#241b19 100%);
+ color:#fff0d8;
+}
+.project-sursargam .sursargam-art:before{
+ width:390px;height:390px;left:50%;top:48%;transform:translate(-50%,-50%);
+ background:radial-gradient(circle,rgba(255,190,112,.25),rgba(226,139,70,.09) 42%,transparent 72%);
+ filter:blur(15px);opacity:1;animation:ss-splash-aura 6s ease-in-out infinite alternate;
+}
+.project-sursargam .sursargam-art:after{
+ width:100%;height:1px;left:0;right:auto;bottom:22%;border-radius:0;filter:none;
+ background:linear-gradient(90deg,transparent,rgba(255,218,174,.18),transparent);
+ animation:ss-splash-line 5.5s ease-in-out infinite;
+}
+.project-sursargam .ss-splash-scene{gap:0;justify-content:center;padding:28px 20px 24px;isolation:isolate}
+.ss-splash-kicker{display:flex;align-items:center;gap:10px;color:#f2c99c;font:9px/1.2 var(--mono);letter-spacing:.19em;text-align:center;opacity:.88;margin-bottom:15px}
+.ss-splash-kicker span{width:19px;height:1px;background:linear-gradient(90deg,transparent,#f2c99c)}
+.ss-splash-kicker span:last-child{transform:scaleX(-1)}
+.ss-cassette-stage{position:relative;z-index:2;width:min(100%,370px);display:grid;place-items:center;transform-style:preserve-3d;animation:ss-splash-cassette 5.2s ease-in-out infinite}
+.ss-cassette-stage:before{content:"";position:absolute;inset:10% 5%;border-radius:28px;background:rgba(255,205,145,.12);filter:blur(20px);transform:translateZ(-25px);opacity:.8}
+.ss-logo-image{position:relative;z-index:2;width:clamp(230px,32vw,340px);max-width:100%;height:auto;aspect-ratio:1.6;object-fit:contain;object-position:center;padding:0;border:0;border-radius:18px;background:transparent;box-shadow:0 24px 50px rgba(0,0,0,.42),0 0 34px rgba(255,194,126,.16);filter:drop-shadow(0 7px 13px rgba(0,0,0,.2))}
+.ss-reel{z-index:4;top:50%;width:clamp(28px,4vw,39px);height:clamp(28px,4vw,39px);border:2px solid rgba(255,224,185,.72);border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,225,185,.9) 0 8deg,rgba(89,54,35,.2) 8deg 45deg);box-shadow:0 0 0 4px rgba(55,34,24,.35),0 0 15px rgba(255,194,126,.35);animation:ss-reel-turn 4.8s linear infinite}
+.ss-reel:after{content:"";position:absolute;inset:35%;border-radius:50%;background:#f5c58d;box-shadow:0 0 8px rgba(255,220,175,.8)}
+.ss-reel-left{left:calc(50% - clamp(66px,9.3vw,111px))}
+.ss-reel-right{right:calc(50% - clamp(66px,9.3vw,111px))}
+.ss-tape-wave{position:absolute;z-index:5;left:50%;top:53%;transform:translate(-50%,-50%);width:clamp(104px,17vw,175px);height:23px;display:flex;align-items:center;justify-content:center;gap:3px;opacity:.96;pointer-events:none}
+.ss-tape-wave i{width:2.5px;height:var(--bar,13px);border-radius:5px;background:linear-gradient(180deg,#ffe0aa,#f3a65f 55%,#ffdfae);box-shadow:0 0 7px rgba(255,183,108,.55);animation:ss-splash-wave .8s ease-in-out infinite alternate;transform-origin:center}
+.ss-tape-wave i:nth-child(3n){--bar:19px}.ss-tape-wave i:nth-child(3n+1){--bar:10px}.ss-tape-wave i:nth-child(3n+2){--bar:15px}
+.ss-tape-wave i:nth-child(2n){animation-delay:-.22s}.ss-tape-wave i:nth-child(3n){animation-delay:-.47s}.ss-tape-wave i:nth-child(5n){animation-delay:-.31s}
+.ss-splash-equalizer{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;gap:3px;width:min(100%,240px);height:31px;margin:5px auto 9px}
+.ss-splash-equalizer i{display:block;width:3px;height:var(--eq,13px);border-radius:5px;background:linear-gradient(180deg,#ffe0ad,#f2a35c);box-shadow:0 0 8px rgba(255,185,112,.32);transform-origin:center;animation:ss-splash-eq .72s ease-in-out infinite alternate}
+.ss-splash-equalizer i:nth-child(5n){--eq:27px}.ss-splash-equalizer i:nth-child(5n+1){--eq:12px}.ss-splash-equalizer i:nth-child(5n+2){--eq:19px}.ss-splash-equalizer i:nth-child(5n+3){--eq:9px}.ss-splash-equalizer i:nth-child(5n+4){--eq:23px}
+.ss-splash-equalizer i:nth-child(2n){animation-delay:-.24s}.ss-splash-equalizer i:nth-child(3n){animation-delay:-.43s}.ss-splash-equalizer i:nth-child(4n){animation-delay:-.13s}
+.ss-splash-copy{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;text-shadow:0 3px 15px rgba(0,0,0,.4)}
+.ss-splash-copy strong{font:600 clamp(25px,3.3vw,34px)/1.12 var(--display);letter-spacing:-.065em;color:#fff0dc}
+.ss-splash-copy strong span{color:#f2b477}
+.ss-splash-copy small{font:10px/1.5 var(--mono);letter-spacing:.12em;color:#eac9a5}
+.ss-splash-footnote{position:absolute;bottom:13px;left:0;right:0;text-align:center;color:rgba(255,224,190,.5);font:8px var(--mono);letter-spacing:.16em}
+@keyframes ss-splash-aura{from{opacity:.65;transform:translate(-50%,-50%) scale(.92)}to{opacity:1;transform:translate(-50%,-50%) scale(1.12)}}
+@keyframes ss-splash-line{0%,100%{opacity:.25;transform:scaleX(.55)}50%{opacity:.8;transform:scaleX(1)}}
+@keyframes ss-splash-cassette{0%,100%{transform:translateY(1px) rotateX(0deg) rotateZ(-.5deg)}50%{transform:translateY(-8px) rotateX(3deg) rotateZ(.5deg)}}
+@keyframes ss-splash-wave{from{transform:scaleY(.32);opacity:.65}to{transform:scaleY(1);opacity:1}}
+@keyframes ss-splash-eq{from{transform:scaleY(.25);opacity:.6}to{transform:scaleY(1);opacity:1}}
+.project-sursargam:hover .ss-cassette-stage{animation-duration:2.8s}
+.project-sursargam:hover .ss-splash-equalizer i{animation-duration:.42s}
+.project-sursargam:hover .ss-splash-copy{transform:translateY(-2px);text-shadow:0 0 22px rgba(255,196,128,.35)}
+.project-sursargam .art-index,.project-sursargam .art-open{color:#ffe7c9;border-color:rgba(255,225,190,.24)}
+
+/* Drishyam — a living photo contact sheet with a focus pull and camera flash. */
+.drishyam-art{background:radial-gradient(ellipse at 50% 45%,#a8ad7b 0%,#58694c 42%,#1a2a25 100%)}
+.drishyam-art:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.13) 48%,transparent 67%);transform:translateX(-110%);animation:drishyam-scan 7s ease-in-out infinite}
+.drishyam-frame{transform:rotate(-6deg) translateZ(20px);filter:drop-shadow(0 28px 25px rgba(0,0,0,.3));animation:drishyam-float 5.5s ease-in-out infinite}
+.drishyam-frame img{box-shadow:0 15px 30px rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.38)}
+.drishyam-photo-back-a{animation-duration:5.8s}
+.drishyam-photo-back-b{animation-duration:7.2s}
+.drishyam-frame:after{content:"";position:absolute;inset:-8px;border:1px solid rgba(255,255,255,.32);border-radius:25px;opacity:0;transform:scale(.96);animation:drishyam-focus 4.8s ease-in-out infinite;pointer-events:none}
+.project-drishyam:hover .drishyam-frame{transform:translateY(-8px) rotate(-1deg) translateZ(55px) scale(1.035)}
+.project-drishyam:hover .drishyam-photo-back-a{transform:translate(-35px,18px) rotate(-13deg)}
+.project-drishyam:hover .drishyam-photo-back-b{transform:translate(32px,12px) rotate(13deg)}
+@keyframes drishyam-scan{0%,18%{transform:translateX(-110%);opacity:0}35%{opacity:.8}70%,100%{transform:translateX(110%);opacity:0}}
+@keyframes drishyam-focus{0%,100%{opacity:0;transform:scale(.96)}45%,60%{opacity:.75;transform:scale(1.015)}}
+
+/* Brahmand — layered orbital mechanics, with rings moving on different 3D planes. */
+.brahmand-art{background:radial-gradient(ellipse at 50% 48%,#2c426e 0%,#171c3a 48%,#090d1b 100%)}
+.brahmand-art:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(122,158,255,.18),transparent 36%);animation:brahmand-nebula 8s ease-in-out infinite alternate}
+.galaxy-core{transform-style:preserve-3d;box-shadow:0 0 35px 12px rgba(129,165,255,.25),0 0 90px rgba(124,135,255,.22),inset 0 0 25px rgba(255,255,255,.4)}
+.galaxy-ring{transform-style:preserve-3d;backface-visibility:visible;filter:drop-shadow(0 0 8px rgba(156,181,255,.4))}
+.galaxy-ring.ring-a{animation:brahmand-orbit-x 11s linear infinite}
+.galaxy-ring.ring-b{animation:brahmand-orbit-y 16s linear infinite}
+.galaxy-particle{box-shadow:0 0 15px 4px rgba(151,183,255,.65)}
+@keyframes brahmand-nebula{from{opacity:.35;transform:scale(.9)}to{opacity:1;transform:scale(1.12)}}
+@keyframes brahmand-orbit-x{from{transform:rotateX(66deg) rotateZ(0deg)}to{transform:rotateX(66deg) rotateZ(360deg)}}
+@keyframes brahmand-orbit-y{from{transform:rotateY(64deg) rotateZ(360deg)}to{transform:rotateY(64deg) rotateZ(0deg)}}
+
+/* Sangeet — make the disc feel physical and the sound visibly responsive. */
+.sangeet-art{background:radial-gradient(ellipse at 50% 50%,#255b61 0%,#142e3b 48%,#101923 100%)}
+.music-disc{animation:spin 13s linear infinite;transform-style:preserve-3d}
+.music-disc:before{content:"";position:absolute;inset:4%;border-radius:50%;background:linear-gradient(125deg,transparent 30%,rgba(255,255,255,.2) 48%,transparent 62%);mix-blend-mode:screen;animation:disc-glint 5s ease-in-out infinite}
+.sound-bars{gap:5px}
+.sound-bars i{box-shadow:0 0 11px rgba(116,233,214,.45)}
+.sangeet-art:hover .music-disc{animation-duration:5s}
+.sangeet-art:hover .sound-bars i{animation-duration:.55s}
+@keyframes disc-glint{0%,100%{transform:rotate(0deg);opacity:.25}50%{transform:rotate(180deg);opacity:.9}}
+
+/* Universe — a dimensional film poster suspended in a moving star field. */
+.universe-art{background:radial-gradient(ellipse at 50% 45%,#3c315f 0%,#191b35 52%,#0c1020 100%)}
+.universe-art:before{content:"";position:absolute;inset:-30%;background:radial-gradient(ellipse at 50% 50%,rgba(173,154,255,.16),transparent 58%);animation:universe-nebula 9s ease-in-out infinite alternate}
+.universe-poster{animation:universe-float 5.2s ease-in-out infinite;transform-style:preserve-3d;box-shadow:0 30px 55px rgba(0,0,0,.48),0 0 45px rgba(185,165,255,.22)}
+.universe-poster:after{animation-duration:3.8s}
+.universe-star{filter:drop-shadow(0 0 12px rgba(255,232,190,.7))}
+.universe-particle{box-shadow:0 0 16px 4px rgba(245,233,201,.62)}
+@keyframes universe-nebula{from{transform:scale(.86) rotate(-8deg);opacity:.4}to{transform:scale(1.12) rotate(8deg);opacity:1}}
+
+/* Pointer tilt adds real depth on desktop without changing card geometry on touch. */
+@media(hover:hover) and (pointer:fine){
+ .project-card .project-art{transition:filter .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+ .project-card.is-tilting .project-art{transform:perspective(1000px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)) translateY(-3px)}
+ .project-card:hover .project-art{box-shadow:0 22px 48px rgba(0,0,0,.18)}
+}
+@media(max-width:680px){
+ .project-sursargam .project-art{height:330px!important}
+ .ss-cassette-stage{width:100%}
+ .ss-logo-image{width:min(78vw,290px)}
+ .ss-tape-wave{width:130px}
+ .ss-splash-equalizer{width:210px}
+ .ss-splash-kicker{font-size:8px;letter-spacing:.13em;margin-bottom:12px}
+ .ss-splash-copy strong{font-size:28px}
+ .ss-splash-footnote{font-size:7px}
+ .drishyam-frame{width:58%;height:72%}
+ .universe-poster{width:145px;height:190px}
+}
+@media(prefers-reduced-motion:reduce){
+ .project-sursargam .sursargam-art:before,.project-sursargam .sursargam-art:after,.ss-cassette-stage,.ss-reel,.ss-tape-wave i,.ss-splash-equalizer i,.drishyam-art:before,.drishyam-frame,.drishyam-photo-back,.drishyam-frame:after,.brahmand-art:before,.galaxy-ring,.galaxy-core,.galaxy-particle,.music-disc,.music-disc:before,.sangeet-art:before,.sangeet-art:after,.universe-art:before,.universe-poster,.universe-poster:after,.universe-star,.universe-particle{animation:none!important;transition:none!important}
+ .project-card .project-art{transform:none!important}
+}

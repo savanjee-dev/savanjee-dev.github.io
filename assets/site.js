@@ -114,6 +114,28 @@ const navigationKind=(()=>{
     sessionStorage.removeItem("savan-nav-kind");
     return saved==="project"?"project":"full";
   }catch(e){return "full"}
+
+/* Pointer-driven artwork depth: gentle, bounded tilt on desktop only. */
+if(!reduce&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+  document.querySelectorAll(".project-grid .project-card").forEach(card=>{
+    const art=card.querySelector(".project-art");
+    if(!art)return;
+    card.addEventListener("pointermove",event=>{
+      const rect=art.getBoundingClientRect();
+      const x=(event.clientX-rect.left)/rect.width-.5;
+      const y=(event.clientY-rect.top)/rect.height-.5;
+      card.style.setProperty("--tilt-x",(x*5).toFixed(2)+"deg");
+      card.style.setProperty("--tilt-y",(-y*4).toFixed(2)+"deg");
+      card.classList.add("is-tilting");
+    });
+    card.addEventListener("pointerleave",()=>{
+      card.classList.remove("is-tilting");
+      card.style.removeProperty("--tilt-x");
+      card.style.removeProperty("--tilt-y");
+    });
+  });
+}
+
 })();
 root.dataset.navigationKind=navigationKind;
 document.addEventListener("click",event=>{
