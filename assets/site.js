@@ -149,4 +149,17 @@ if(revealTargets.length&&!reduce&&"IntersectionObserver"in window){
   }
 }
 
+
+/* Selected-work motion: run decorative scenes only while their cards are in view. */
+const projectScenes=document.querySelectorAll(".project-grid .project-card");
+if(projectScenes.length&&"IntersectionObserver"in window){
+  const sceneObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      entry.target.classList.toggle("art-in-view",entry.isIntersecting);
+    });
+  },{threshold:.08,rootMargin:"80px 0px 80px 0px"});
+  projectScenes.forEach(card=>sceneObserver.observe(card));
+}else{
+  projectScenes.forEach(card=>card.classList.add("art-in-view"));
+}
 })();
