@@ -1622,3 +1622,141 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
   .ss-logo-image{width:clamp(190px,54vw,270px)}
   .sursargam-visual:before{width:clamp(210px,62vw,300px)}
 }
+
+
+/* HOMEPAGE SELECTED WORK — expressive, project-specific motion system. */
+.project-grid>.project-card[data-reveal]{--project-delay:0ms}
+.project-grid>.project-card[data-reveal]:nth-child(2){--project-delay:110ms}
+.project-grid>.project-card[data-reveal]:nth-child(3){--project-delay:220ms}
+.project-grid>.project-card[data-reveal]:nth-child(4){--project-delay:330ms}
+.project-grid>.project-card[data-reveal]:nth-child(5){--project-delay:440ms}
+.project-grid>.project-card[data-reveal]:nth-child(6){--project-delay:550ms}
+.reveal-ready .project-grid>.project-card[data-reveal]{transition-delay:var(--project-delay),var(--project-delay)}
+.project-art{transform-style:preserve-3d;will-change:transform}
+.project-art:before,.project-art:after{pointer-events:none}
+.project-card .art-open{z-index:5}
+.project-card .art-index{z-index:5}
+.project-card .project-art>*{transform-style:preserve-3d}
+.project-card .project-art .art-index,.project-card .project-art .art-open,.project-card .project-art .galaxy-label,.project-card .project-art .music-label{transform:translateZ(28px)}
+.project-card .project-art .art-open{transition:background .25s,transform .35s cubic-bezier(.2,.7,.2,1),border-color .25s}
+.project-card:hover .project-art .art-open,.project-card:focus-visible .project-art .art-open,.project-card:focus-within .project-art .art-open{transform:translateZ(34px) rotate(45deg);background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.8)}
+.project-card .project-art{transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .55s ease}
+.project-card .project-art .sursargam-visual,.project-card .project-art .drishyam-frame,.project-card .project-art .galaxy-core,.project-card .project-art .music-disc,.project-card .project-art .universe-poster{will-change:transform}
+.project-card .project-art .sursargam-visual,.project-card .project-art .drishyam-frame,.project-card .project-art .galaxy-core,.project-card .project-art .music-disc,.project-card .project-art .universe-poster{animation-play-state:paused}
+.project-card.art-in-view .project-art .sursargam-visual,.project-card.art-in-view .project-art .drishyam-frame,.project-card.art-in-view .project-art .galaxy-core,.project-card.art-in-view .project-art .music-disc,.project-card.art-in-view .project-art .universe-poster{animation-play-state:running}
+@media(hover:hover) and (pointer:fine){
+ .project-card:hover .project-art{transform:translateY(-5px) perspective(1000px) rotateX(1.2deg) rotateY(-1.5deg);filter:saturate(1.08)}
+ .project-card:hover .project-art .sursargam-visual{transform:translateZ(24px) rotateY(-2deg)}
+ .project-card:hover .project-art .drishyam-frame{transform:translateZ(28px) rotate(-2deg) scale(1.025)}
+ .project-card:hover .project-art .galaxy-core{transform:translateZ(35px) scale(1.08)}
+ .project-card:hover .project-art .music-disc{transform:translateZ(28px) scale(1.055)}
+ .project-card:hover .project-art .universe-poster{transform:translateZ(32px) rotate(-3deg) scale(1.045)}
+}
+.project-card:focus-visible .project-art,.project-card:focus-within .project-art{outline:2px solid color-mix(in srgb,var(--blue) 65%,transparent);outline-offset:4px}
+
+/* SurSargam — preserve the official cassette artwork and animate its mechanical details. */
+.sursargam-art{background:radial-gradient(ellipse at 50% 48%,rgba(94,210,190,.24),transparent 32%),radial-gradient(ellipse at 24% 20%,rgba(236,164,105,.18),transparent 38%),radial-gradient(ellipse at 78% 78%,rgba(112,139,220,.19),transparent 42%),linear-gradient(135deg,#172c35 0%,#14232e 48%,#171d2b 100%)}
+.sursargam-visual{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ss-logo-image{position:relative;z-index:2;transform-origin:center;animation:ss-cassette-float 5.8s ease-in-out infinite;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease}
+.ss-reel{position:absolute;z-index:3;top:calc(50% - 16px);width:clamp(22px,3vw,34px);height:clamp(22px,3vw,34px);border:2px solid rgba(225,249,239,.62);border-radius:50%;opacity:0;pointer-events:none;box-shadow:0 0 12px rgba(91,210,190,.28),inset 0 0 8px rgba(91,210,190,.2)}
+.ss-reel:before,.ss-reel:after{content:"";position:absolute;left:50%;top:50%;width:3px;height:70%;border-radius:4px;background:rgba(225,249,239,.65);transform:translate(-50%,-50%)}
+.ss-reel:after{transform:translate(-50%,-50%) rotate(90deg)}
+.ss-reel-left{left:calc(50% - clamp(66px,9.2vw,105px))}
+.ss-reel-right{right:calc(50% - clamp(66px,9.2vw,105px))}
+.project-card.art-in-view .ss-reel{opacity:.72;animation:ss-reel-turn 4.8s linear infinite}
+.ss-tape-wave{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:4px;width:clamp(120px,20vw,190px);height:27px;opacity:.9}
+.ss-tape-wave i{display:block;width:3px;height:var(--bar,12px);border-radius:8px;background:linear-gradient(180deg,#ffd39b,#62dfc7);transform-origin:center;animation:ss-tape-flow 1.05s ease-in-out infinite alternate;animation-play-state:paused;box-shadow:0 0 8px rgba(98,223,199,.3)}
+.project-card.art-in-view .ss-tape-wave i{animation-play-state:running}
+.ss-tape-wave i:nth-child(3n){--bar:22px}.ss-tape-wave i:nth-child(3n+1){--bar:12px}.ss-tape-wave i:nth-child(3n+2){--bar:17px}
+.ss-tape-wave i:nth-child(2n){animation-delay:-.35s}.ss-tape-wave i:nth-child(3n){animation-delay:-.7s}.ss-tape-wave i:nth-child(5n){animation-delay:-.2s}
+@keyframes ss-cassette-float{0%,100%{transform:translateY(0) rotateX(0deg)}50%{transform:translateY(-7px) rotateX(2deg)}}
+@keyframes ss-reel-turn{to{transform:rotate(360deg)}}
+@keyframes ss-tape-flow{from{transform:scaleY(.38);opacity:.55}to{transform:scaleY(1);opacity:1}}
+.project-card:hover .ss-logo-image{transform:translateY(-4px) scale(1.045) rotateX(2deg);box-shadow:0 20px 48px rgba(0,0,0,.42),0 0 42px rgba(91,210,190,.22)}
+
+/* Drishyam — layered photo prints, a gently floating device and camera-like focus. */
+.drishyam-art{background:radial-gradient(ellipse at 50% 45%,#7d9166,#34452f 50%,#171e19 100%)}
+.drishyam-frame{z-index:2;transform:rotate(-5deg);transform-origin:center;animation:drishyam-float 6.4s ease-in-out infinite;transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .55s ease}
+.drishyam-frame:before{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent 28%,transparent 72%,rgba(255,255,255,.08));mix-blend-mode:screen}
+.drishyam-photo-back{position:absolute;z-index:-1;width:88%;height:88%;left:6%;top:6%;border-radius:22px;background:linear-gradient(145deg,#d7c6a4,#829b80 55%,#324c43);border:1px solid rgba(255,255,255,.36);box-shadow:0 18px 35px rgba(0,0,0,.25)}
+.drishyam-photo-back-a{transform:translate(-22px,13px) rotate(-9deg);animation:photo-drift-a 7s ease-in-out infinite}
+.drishyam-photo-back-b{background:linear-gradient(145deg,#c8d6c6,#789a91 55%,#3e5a50);transform:translate(20px,8px) rotate(8deg);animation:photo-drift-b 8s ease-in-out infinite}
+.drishyam-frame img{position:relative;z-index:1;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .7s ease}
+@keyframes drishyam-float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-9px) rotate(-3deg)}}
+@keyframes photo-drift-a{0%,100%{transform:translate(-22px,13px) rotate(-9deg)}50%{transform:translate(-26px,8px) rotate(-11deg)}}
+@keyframes photo-drift-b{0%,100%{transform:translate(20px,8px) rotate(8deg)}50%{transform:translate(25px,3px) rotate(10deg)}}
+.project-card:hover .drishyam-frame img{transform:scale(1.055);filter:saturate(1.12)}
+
+/* Brahmand — independently orbiting rings, a breathing star and drifting particles. */
+.galaxy-core{animation:galaxy-pulse 4.8s ease-in-out infinite;transition:transform .55s ease,filter .55s ease}
+.galaxy-ring{animation:galaxy-orbit-a 18s linear infinite}
+.galaxy-ring.ring-b{animation:galaxy-orbit-b 25s linear infinite}
+.galaxy-particle{position:absolute;z-index:1;width:4px;height:4px;border-radius:50%;background:#dce7ff;box-shadow:0 0 12px 3px rgba(151,183,255,.55);opacity:.6}
+.particle-a{left:22%;top:28%;animation:particle-drift-a 8s ease-in-out infinite}
+.particle-b{right:23%;top:24%;width:3px;height:3px;animation:particle-drift-b 9s ease-in-out infinite}
+.particle-c{left:30%;bottom:26%;width:5px;height:5px;animation:particle-drift-c 10s ease-in-out infinite}
+.particle-d{right:31%;bottom:30%;animation:particle-drift-a 11s ease-in-out infinite reverse}
+.particle-e{left:50%;top:17%;width:2px;height:2px;animation:particle-drift-b 7s ease-in-out infinite reverse}
+.particle-f{right:15%;bottom:45%;width:2px;height:2px;animation:particle-drift-c 12s ease-in-out infinite}
+@keyframes galaxy-pulse{0%,100%{filter:brightness(1);transform:scale(1)}50%{filter:brightness(1.25);transform:scale(1.07)}}
+@keyframes galaxy-orbit-a{from{transform:rotate(-22deg)}to{transform:rotate(338deg)}}
+@keyframes galaxy-orbit-b{from{transform:rotate(28deg)}to{transform:rotate(388deg)}}
+@keyframes particle-drift-a{0%,100%{transform:translate3d(0,0,0);opacity:.35}50%{transform:translate3d(9px,-13px,20px);opacity:1}}
+@keyframes particle-drift-b{0%,100%{transform:translate3d(0,0,0);opacity:.4}50%{transform:translate3d(-12px,10px,12px);opacity:1}}
+@keyframes particle-drift-c{0%,100%{transform:translate3d(0,0,0);opacity:.3}50%{transform:translate3d(7px,14px,18px);opacity:.9}}
+
+/* Sangeet — retain the vinyl identity and give the sound field dimensional rhythm. */
+.sangeet-art:before,.sangeet-art:after{content:"";position:absolute;z-index:0;left:50%;top:50%;width:230px;height:230px;border:1px solid rgba(127,222,232,.18);border-radius:50%;transform:translate(-50%,-50%);animation:sangeet-ripple 4.2s ease-out infinite;pointer-events:none}
+.sangeet-art:after{width:300px;height:300px;animation-delay:2.1s}
+.music-disc{position:relative;z-index:2;animation:spin 24s linear infinite;box-shadow:0 0 45px rgba(76,211,220,.24),inset 0 0 35px rgba(0,0,0,.6),0 18px 35px rgba(0,0,0,.24)}
+.music-disc:after{content:"";position:absolute;inset:12%;border-radius:50%;border:1px solid rgba(178,235,224,.14);box-shadow:inset 0 0 18px rgba(125,222,232,.1)}
+.sound-bars{z-index:3;transform:translateY(9px) translateZ(45px);filter:drop-shadow(0 0 7px rgba(116,233,214,.35))}
+.sound-bars i{width:4px;animation-duration:1.15s}
+.sound-bars i:nth-child(3n){animation-duration:.82s}.sound-bars i:nth-child(4n){animation-duration:1.35s}.sound-bars i:nth-child(5n){animation-duration:.95s}
+@keyframes sangeet-ripple{0%{opacity:0;transform:translate(-50%,-50%) scale(.72)}35%{opacity:.55}100%{opacity:0;transform:translate(-50%,-50%) scale(1.28)}}
+
+/* Universe — preserve the poster typography; add a cinematic travelling highlight. */
+.universe-poster{overflow:hidden;transform-origin:center;animation:universe-float 6.8s ease-in-out infinite;box-shadow:0 24px 45px rgba(0,0,0,.4),0 0 35px rgba(185,205,255,.12)}
+.universe-poster:after{content:"";position:absolute;inset:-40% -80%;z-index:3;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.08) 47%,rgba(255,255,255,.5) 50%,rgba(255,255,255,.1) 53%,transparent 58%);transform:translateX(-75%) rotate(12deg);animation:universe-light-sweep 5.5s ease-in-out infinite;pointer-events:none}
+.universe-poster>*{position:relative;z-index:2}
+.universe-star{animation:spin 36s linear infinite,universe-star-glow 5s ease-in-out infinite}
+.universe-particle{position:absolute;width:5px;height:5px;border-radius:50%;background:#f5e9c9;box-shadow:0 0 14px 3px rgba(245,233,201,.5)}
+.universe-particle-a{left:23%;top:26%;animation:particle-drift-b 8s ease-in-out infinite}
+.universe-particle-b{right:23%;bottom:27%;width:3px;height:3px;animation:particle-drift-a 10s ease-in-out infinite}
+.universe-particle-c{right:34%;top:18%;width:2px;height:2px;animation:particle-drift-c 9s ease-in-out infinite}
+@keyframes universe-float{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-9px) rotate(-4deg)}}
+@keyframes universe-light-sweep{0%,22%{transform:translateX(-85%) rotate(12deg);opacity:0}38%{opacity:1}68%,100%{transform:translateX(85%) rotate(12deg);opacity:0}}
+@keyframes universe-star-glow{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* Reveal orchestration: animations run only while a project scene is on-screen. */
+.project-card:not(.art-in-view) .galaxy-ring,.project-card:not(.art-in-view) .galaxy-particle,.project-card:not(.art-in-view) .drishyam-photo-back,.project-card:not(.art-in-view) .universe-particle,.project-card:not(.art-in-view) .universe-star,.project-card:not(.art-in-view) .universe-poster:after,.project-card:not(.art-in-view) .sangeet-art:before,.project-card:not(.art-in-view) .sangeet-art:after{animation-play-state:paused}
+.project-card.art-in-view .galaxy-ring,.project-card.art-in-view .galaxy-particle,.project-card.art-in-view .drishyam-photo-back,.project-card.art-in-view .universe-particle,.project-card.art-in-view .universe-star,.project-card.art-in-view .universe-poster:after,.project-card.art-in-view .sangeet-art:before,.project-card.art-in-view .sangeet-art:after{animation-play-state:running}
+@media(hover:hover) and (pointer:fine){
+ .project-card:hover .galaxy-core{transform:translateZ(35px) scale(1.1);filter:brightness(1.2)}
+ .project-card:hover .universe-poster:after{animation-duration:3.1s}
+}
+@media(max-width:900px){
+ .ss-logo-image{width:clamp(185px,28vw,260px)}
+ .drishyam-frame{height:72%}
+ .galaxy-core{width:90px;height:90px}
+ .music-disc{width:145px}
+}
+@media(max-width:680px){
+ .project-grid>.project-card[data-reveal]{transition-delay:0ms}
+ .project-grid>.project-card[data-reveal]:nth-child(n){--project-delay:0ms}
+ .project-art{height:290px}
+ .project-card:first-child .project-art,.project-grid>.project-sursargam .project-art{height:300px}
+ .ss-logo-image{width:clamp(185px,62vw,250px)}
+ .ss-tape-wave{width:145px;height:23px}
+ .ss-reel{width:24px;height:24px;top:calc(50% - 15px)}
+ .ss-reel-left{left:calc(50% - 78px)}.ss-reel-right{right:calc(50% - 78px)}
+ .drishyam-frame{height:75%}
+ .music-disc{width:138px}
+ .universe-poster{width:136px;height:184px}
+}
+@media(prefers-reduced-motion:reduce){
+ .project-card .project-art,.project-card .project-art *,.project-card .project-art:before,.project-card .project-art:after{animation:none!important;transition:none!important;will-change:auto!important}
+ .project-card .project-art .ss-reel{opacity:.45}
+ .project-card .project-art .ss-tape-wave i{transform:none;opacity:.85}
+ .project-card .project-art .art-open{transform:none!important}
+}
