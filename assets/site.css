@@ -2309,3 +2309,65 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
 @media(prefers-reduced-motion:reduce){
   .drishyam-frame,.drishyam-shot,.drishyam-camera-glint,.galaxy-core,.turntable-deck,.music-disc,.universe-poster{animation:none!important;transition:none!important}
 }
+
+/* SurSargam: precise in-place reel and waveform motion over the original logo. */
+.ss-cassette-art{width:clamp(270px,42vw,390px);aspect-ratio:560/315}
+.ss-cassette-art .ss-logo-image{width:100%;height:100%;object-fit:fill}
+.ss-wave-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:4}
+.ss-wave-window-cover{fill:#7b2b0d}
+.ss-wave-live{fill:none;stroke:#f79417;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 2px rgba(255,158,35,.5))}
+.ss-wave-traveller{animation:ss-wave-slide 3.6s linear infinite}
+@keyframes ss-wave-slide{from{transform:translateX(-105px)}to{transform:translateX(0)}}
+.ss-reel-mask{position:absolute;z-index:5;top:75.3%;width:14.75%;aspect-ratio:1;left:27.9%;transform:translate(-50%,-50%);border-radius:50%;background:#f9ead4;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 1px rgba(102,39,13,.12)}
+.ss-reel-mask-right{left:72.5%}
+.ss-reel-spool{position:relative;display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at center,#f9ead4 0 8%,transparent 8.8%),conic-gradient(from 0deg,#76290d 0deg 48deg,#a64b1b 48deg 61deg,#76290d 61deg 168deg,#a64b1b 168deg 181deg,#76290d 181deg 288deg,#a64b1b 288deg 301deg,#76290d 301deg 360deg);animation:ss-original-reel-rotation 3.1s linear infinite}
+.ss-reel-spool:before,.ss-reel-spool:after{content:"";position:absolute;width:11%;height:34%;left:50%;top:50%;border-radius:50%;background:#f9ead4;transform:translate(-50%,-50%) rotate(0deg) translateY(-76%)}
+.ss-reel-spool:after{transform:translate(-50%,-50%) rotate(120deg) translateY(-76%)}
+@keyframes ss-original-reel-rotation{to{rotate:360deg}}
+.project-card:not(.art-in-view) .ss-reel-spool,.project-card:not(.art-in-view) .ss-wave-traveller{animation-play-state:paused}
+.project-card.art-in-view .ss-reel-spool,.project-card.art-in-view .ss-wave-traveller{animation-play-state:running}
+@media(hover:hover) and (pointer:fine){.project-sursargam:hover .ss-reel-spool{animation-duration:1.45s}.project-sursargam:hover .ss-wave-traveller{animation-duration:2s}}
+@media(prefers-reduced-motion:reduce){.ss-reel-spool,.ss-wave-traveller{animation:none!important}}
+
+/* Drishyam: cinematic gallery of the real app screens. */
+.drishyam-art{background:radial-gradient(ellipse at 50% 45%,rgba(193,207,158,.38),transparent 52%),linear-gradient(135deg,#14241b,#334936 55%,#0b1711)}
+.drishyam-gallery-scene{position:relative;width:100%;height:100%;overflow:hidden;isolation:isolate;perspective:1200px}
+.drishyam-gallery-scene:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(115deg,rgba(5,14,9,.2),rgba(5,14,9,.03) 45%,rgba(5,14,9,.5))}
+.drishyam-photo-wall{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:20px 24px 28px;transform:rotate(-5deg) scale(1.13);filter:saturate(.92)}
+.drishyam-photo-wall img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.3);box-shadow:0 15px 30px rgba(0,0,0,.32)}
+.drishyam-photo-wall img:first-child{grid-row:span 2}
+.drishyam-photo-wall img:nth-child(2){transform:translateY(8px) rotate(3deg)}
+.drishyam-photo-wall img:nth-child(3){transform:translateY(-4px) rotate(-2deg)}
+.drishyam-device{position:absolute;z-index:3;left:50%;top:47%;height:88%;aspect-ratio:230/500;transform:translate(-50%,-50%) rotateY(-7deg) rotateZ(2deg);border:5px solid #111915;border-radius:27px;padding:3px;background:#080d0a;overflow:hidden;box-shadow:0 34px 58px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.16);animation:drishyam-device-float 6.5s ease-in-out infinite}
+.drishyam-device img{display:block;width:100%;height:100%;object-fit:cover;border-radius:19px}
+.drishyam-device-edge{position:absolute;z-index:2;left:50%;top:5px;transform:translateX(-50%);width:28%;height:10px;border-radius:0 0 8px 8px;background:#111915}
+.drishyam-screen-glass{position:absolute;inset:0;pointer-events:none;border-radius:20px;background:linear-gradient(112deg,rgba(255,255,255,.18),transparent 27%,transparent 75%,rgba(255,255,255,.1))}
+.drishyam-gallery-caption{position:absolute;z-index:4;left:22px;bottom:20px;display:grid;gap:5px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.65)}
+.drishyam-gallery-caption span{font:8px var(--mono);letter-spacing:.16em;color:rgba(255,255,255,.7)}
+.drishyam-gallery-caption strong{font-size:clamp(13px,1.4vw,18px);font-weight:600}
+.drishyam-focus-ring{position:absolute;z-index:2;right:12%;top:17%;width:58px;aspect-ratio:1;border:1px solid rgba(255,255,255,.62);border-radius:50%;box-shadow:0 0 0 9px rgba(255,255,255,.07),0 0 28px rgba(255,255,255,.25);animation:drishyam-focus-pulse 4.5s ease-out infinite}
+@keyframes drishyam-device-float{0%,100%{transform:translate(-50%,-50%) rotateY(-7deg) rotateZ(2deg)}50%{transform:translate(-50%,-52%) rotateY(6deg) rotateZ(-1deg)}}
+@keyframes drishyam-focus-pulse{0%,100%{transform:scale(.78);opacity:.25}50%{transform:scale(1.12);opacity:.9}}
+@media(max-width:680px){.drishyam-device{height:84%}.drishyam-photo-wall{padding:12px;gap:6px}.drishyam-gallery-caption{left:14px;bottom:13px}}
+
+/* Brahmand: cinematic Hubble deep field with a dimensional Earth and orbital paths. */
+.brahmand-art{background:#030713;background-image:linear-gradient(180deg,rgba(4,8,22,.08),rgba(4,8,22,.62)),url("https://science.nasa.gov/wp-content/uploads/2023/07/hubble-deep-field.jpg");background-size:cover;background-position:center}
+.brahmand-nebula{position:absolute;inset:-15%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 22% 30%,rgba(95,91,194,.35),transparent 32%),radial-gradient(ellipse at 77% 60%,rgba(37,135,174,.32),transparent 34%),radial-gradient(ellipse at 55% 18%,rgba(174,91,140,.22),transparent 30%);mix-blend-mode:screen;filter:blur(18px);animation:nebula-breathe 10s ease-in-out infinite alternate}
+.brahmand-earth{position:absolute;z-index:2;left:50%;top:48%;width:clamp(170px,23vw,250px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;background:#07162b;box-shadow:0 0 0 1px rgba(189,224,255,.65),0 0 25px rgba(82,160,255,.55),0 0 85px rgba(49,119,255,.4),inset -28px -8px 35px rgba(0,0,0,.8);animation:brahmand-earth-drift 9s ease-in-out infinite}
+.brahmand-earth img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%;filter:saturate(1.12) contrast(1.08)}
+.brahmand-earth:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(100deg,rgba(255,255,255,.22),transparent 30%,rgba(0,0,0,.62) 92%);box-shadow:inset 0 0 20px rgba(89,165,255,.3)}
+.brahmand-orbit{position:absolute;z-index:3;left:50%;top:48%;width:clamp(270px,42vw,430px);height:clamp(92px,14vw,150px);border:1px solid rgba(172,211,255,.55);border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg);box-shadow:0 0 15px rgba(83,153,255,.18)}
+.brahmand-orbit-a{animation:brahmand-orbit-turn 18s linear infinite}
+.brahmand-orbit-b{width:clamp(260px,40vw,410px);height:clamp(120px,18vw,180px);transform:translate(-50%,-50%) rotate(57deg);border-color:rgba(199,158,255,.38);animation:brahmand-orbit-turn-b 24s linear infinite}
+.brahmand-orbit i{position:absolute;left:8%;top:50%;width:8px;aspect-ratio:1;border-radius:50%;background:#d7edff;box-shadow:0 0 14px 4px rgba(120,188,255,.8)}
+.brahmand-orbit-b i{left:83%;background:#e9c9ff;box-shadow:0 0 14px 4px rgba(184,126,255,.8)}
+.brahmand-hud{position:absolute;z-index:4;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;font:8px var(--mono);letter-spacing:.16em;color:rgba(215,231,255,.75)}
+.brahmand-coordinate{position:absolute;z-index:4;right:18px;bottom:42px;font:8px var(--mono);color:rgba(216,229,255,.6);letter-spacing:.12em}
+.brahmand-art .galaxy-label{z-index:4;bottom:18px;color:rgba(226,236,255,.78)}
+.brahmand-art .galaxy-particle{z-index:1}
+@keyframes brahmand-earth-drift{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-52%) scale(1.035)}}
+@keyframes brahmand-orbit-turn{to{rotate:360deg}}
+@keyframes brahmand-orbit-turn-b{to{rotate:-360deg}}
+@keyframes nebula-breathe{from{opacity:.55;transform:scale(.96)}to{opacity:1;transform:scale(1.08)}}
+@media(max-width:680px){.brahmand-earth{width:190px}.brahmand-orbit{width:300px;height:105px}.brahmand-orbit-b{width:285px;height:130px}}
+@media(prefers-reduced-motion:reduce){.drishyam-device,.drishyam-focus-ring,.brahmand-nebula,.brahmand-earth,.brahmand-orbit{animation:none!important}}
