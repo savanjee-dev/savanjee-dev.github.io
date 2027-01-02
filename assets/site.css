@@ -2445,3 +2445,28 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
 .project-card:not(.art-in-view) .ss-reel-spokes{animation-play-state:paused}
 .project-card.art-in-view .ss-reel-spokes{animation-play-state:running}
 @media(prefers-reduced-motion:reduce){.ss-reel-spokes{animation:none!important}}
+
+
+/* Fine-tune the cassette hubs to the exact proportions of the app splash artwork. */
+.project-sursargam .ss-reels{
+  position:absolute;inset:0;display:block;padding:0;top:0;left:0;right:0;
+}
+.project-sursargam .ss-reel{
+  position:absolute;top:61.8%;width:19.2%;height:auto;aspect-ratio:1;
+  border:0;border-radius:50%;background:transparent!important;box-shadow:none!important;
+}
+.project-sursargam .ss-reel:first-child{left:17.1%}
+.project-sursargam .ss-reel:last-child{left:63.7%}
+.project-sursargam .ss-reel svg{width:100%;height:100%;display:block;overflow:visible}
+.project-sursargam .ss-reel svg circle{fill:#7c3017}
+.project-sursargam .ss-reel-spokes{
+  transform-box:view-box;transform-origin:32px 32px;
+  animation:ss-hub-spokes-turn 17s linear infinite;
+}
+.project-sursargam .ss-reel-spokes path{
+  stroke:#f6e8d0;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round;
+}
+@keyframes ss-hub-spokes-turn{to{transform:rotate(360deg)}}
+.project-card:not(.art-in-view) .ss-reel-spokes{animation-play-state:paused}
+.project-card.art-in-view .ss-reel-spokes{animation-play-state:running}
+@media(prefers-reduced-motion:reduce){.project-sursargam .ss-reel-spokes{animation:none!important}}
