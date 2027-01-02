@@ -70,7 +70,6 @@ function mount(canvas,options){
    if(typeof options.onReady==="function")options.onReady();
    if(window.DrishyamLoaderBridge&&typeof window.DrishyamLoaderBridge.onReady==="function")window.DrishyamLoaderBridge.onReady();
   }
-  frame=requestAnimationFrame(render);
  }
  function pause(){if(!running)return;running=false;if(frame)cancelAnimationFrame(frame);frame=0;last=0;}
  function resume(){if(running)return;running=true;last=0;frame=requestAnimationFrame(render);}
