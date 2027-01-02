@@ -2470,3 +2470,11 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
 .project-card:not(.art-in-view) .ss-reel-spokes{animation-play-state:paused}
 .project-card.art-in-view .ss-reel-spokes{animation-play-state:running}
 @media(prefers-reduced-motion:reduce){.project-sursargam .ss-reel-spokes{animation:none!important}}
+
+
+/* Performance reset: remove decorative motion while preserving the artwork and layout. */
+*,*::before,*::after{
+  animation:none!important;
+  transition:none!important;
+  scroll-behavior:auto!important;
+}
