@@ -2474,7 +2474,10 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
 
 
 
-/* Lightweight, centred equalizers: the only decorative motion restored after the performance reset. */
+/* Performance reset: keep the site static except for the two lightweight equalizers below. */
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+/* Lightweight, centred equalizers: the only decorative motion restored after the performance reset. */ the only decorative motion restored after the performance reset. */
 .ss-splash-equalizer{position:relative;left:auto;right:auto;margin:32px auto 0;align-self:center;justify-content:center;animation:none!important}
 .ss-splash-equalizer i{animation:ss-eq-dance 760ms ease-in-out infinite alternate!important;transition:none!important;box-shadow:none!important}
 .ss-splash-equalizer i:nth-child(5n+1){animation-delay:-.42s!important}
