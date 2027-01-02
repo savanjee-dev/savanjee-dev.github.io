@@ -2434,3 +2434,14 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
   .project-universe:hover .poster-doomsday{transform:translateY(-18px) scale(1.04)}
   .project-universe:hover .poster-jumanji{transform:translateX(91px) rotate(20deg) scale(.94)}
 }
+
+
+/* Match the three short, rounded spokes in the original SurSargam splash cassette. */
+.ss-reel{width:14.5%;aspect-ratio:1;background:transparent!important;box-shadow:none!important;display:block;position:relative}
+.ss-reel svg{display:block;width:100%;height:100%;overflow:visible}
+.ss-reel:before,.ss-reel:after{display:none!important;content:none!important}
+.ss-reel-spokes{transform-box:fill-box;transform-origin:center;animation:ss-hub-spokes-turn 5.2s linear infinite}
+@keyframes ss-hub-spokes-turn{to{transform:rotate(360deg)}}
+.project-card:not(.art-in-view) .ss-reel-spokes{animation-play-state:paused}
+.project-card.art-in-view .ss-reel-spokes{animation-play-state:running}
+@media(prefers-reduced-motion:reduce){.ss-reel-spokes{animation:none!important}}
